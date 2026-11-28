@@ -1,0 +1,6 @@
+{
+  "name": "Pink Threads",
+  "description": "Whimsical handmade crochet boutique featuring pastel accessories, cozy home decor, AI inspiration scanner, custom commissions, and multi-gateway checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
