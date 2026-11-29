@@ -30,6 +30,36 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes hero-scroll-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes hero-scroll-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-scroll-up {
+  animation: hero-scroll-up 38s linear infinite;
+}
+
+.animate-hero-scroll-down {
+  animation: hero-scroll-down 38s linear infinite;
+}
+
+.hero-scroll-track:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -28,6 +28,7 @@ import {
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
 import { StudioHighlightsSection } from './components/StudioHighlightsSection';
+import { HeroScrollshow } from './components/HeroScrollshow';
 import { ReviewsSection } from './components/ReviewsSection';
 import { EnquirySection } from './components/EnquirySection';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -299,10 +300,10 @@ export default function App() {
             </div>
           )}
 
-          {/* Section 1: Soft Pastel Blush Hero Banner Tailored to Real Products */}
+          {/* Section 1: Soft Pastel Blush Hero Banner with All-Product Two-Lane Scrollshow */}
           <section className="px-5 sm:px-9 pt-6 sm:pt-8 pb-6">
-            <div className="bg-[#FAD6DE] rounded-2xl p-7 sm:p-11 grid grid-cols-1 md:grid-cols-12 items-center gap-8 relative overflow-hidden">
-              <div className="md:col-span-7">
+            <div className="bg-[#FAD6DE] rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 relative overflow-hidden">
+              <div className="lg:col-span-6">
                 <div className="flex items-center gap-2.5">
                   <p className="text-xs uppercase tracking-[0.14em] text-[#7D3545] font-medium">
                     Handmade Crochet Studio
@@ -337,31 +338,14 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Signature real-product visual collage on right */}
-              <div className="hidden md:grid md:col-span-5 grid-cols-2 gap-3 shrink-0">
-                <div className="aspect-[4/5] rounded-2xl overflow-hidden border-2 border-white/80 shadow-sm bg-[#FDF8F2]">
-                  <img
-                    src="/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.29_AM_28b75b5a.jpeg"
-                    alt="Handcrafted mixed crochet flower bouquet"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="grid grid-rows-2 gap-3">
-                  <div className="rounded-2xl overflow-hidden border-2 border-white/80 shadow-sm bg-[#FDF8F2]">
-                    <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.26_AM_8645831f.jpeg"
-                      alt="5-inch custom crochet person replica"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="rounded-2xl overflow-hidden border-2 border-white/80 shadow-sm bg-[#FDF8F2]">
-                    <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.19_AM_91e840db.jpeg"
-                      alt="White heart bunny crochet plush"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
+              {/* All-products two-lane opposing vertical scrollshow (up & down) */}
+              <div className="lg:col-span-6">
+                <HeroScrollshow
+                  onInspectProduct={(p) => {
+                    setOpenModalWithVideo(false);
+                    setActiveProduct(p);
+                  }}
+                />
               </div>
             </div>
           </section>
