@@ -65,11 +65,8 @@ export function ProductModal({
   const slides = buildProductMediaSlides(product);
   const activeSlide = slides[slideIdx] ?? slides[0];
 
-  const sizeUpcharge = selectedSize.includes('+₹250')
-    ? 250
-    : selectedSize.includes('+₹60')
-    ? 60
-    : 0;
+  const upchargeMatch = selectedSize.match(/\+₹(\d+)/);
+  const sizeUpcharge = upchargeMatch ? Number(upchargeMatch[1]) : 0;
   const activePrice = product.price + sizeUpcharge;
 
   const handlePhotoUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -406,6 +403,16 @@ export function ProductModal({
                     ? 'Customize Mask Accent or Gift Note (Optional)'
                     : product.id === 'pt-couple-star-moon-keychain'
                     ? 'Customize Moon/Star Colors or Gift Note (Optional)'
+                    : product.id === 'pt-sunflower-bouquet'
+                    ? 'Request Extra Flowers (₹200/pc) or Wrap Color (Optional)'
+                    : product.id === 'pt-lavender-orchids-bouquet'
+                    ? 'Customize Orchid Shade, Ribbon or Gift Note (Optional)'
+                    : product.id === 'pt-spiderman-keychain'
+                    ? 'Customize Suit Colors or Gift Note (Optional)'
+                    : product.id === 'pt-single-crochet-rose'
+                    ? 'Customize Rose Shade, Ribbon or Gift Note (Optional)'
+                    : product.id === 'pt-blush-tulip-daisy-bouquet'
+                    ? 'Customize Flower Shades, Wrap or Gift Note (Optional)'
                     : 'Customize Heart & Ribbon Colors (Optional)'}
                 </label>
                 <input
@@ -442,6 +449,16 @@ export function ProductModal({
                       ? 'e.g. blush cheek markings, tiny gold heart, or gift note...'
                       : product.id === 'pt-couple-star-moon-keychain'
                       ? 'e.g. pastel pink star & cream moon, initials note...'
+                      : product.id === 'pt-sunflower-bouquet'
+                      ? 'e.g. 8 sunflowers, pink florist paper, or handwritten card...'
+                      : product.id === 'pt-lavender-orchids-bouquet'
+                      ? 'e.g. pastel pink petals, blush satin bow, or gift message...'
+                      : product.id === 'pt-spiderman-keychain'
+                      ? 'e.g. classic red & blue, Miles black suit, or gift tag...'
+                      : product.id === 'pt-single-crochet-rose'
+                      ? 'e.g. pastel pink rose, white satin bow, or gift note...'
+                      : product.id === 'pt-blush-tulip-daisy-bouquet'
+                      ? 'e.g. pastel pink tulip, extra daisies, or handwritten note...'
                       : 'e.g. baby blue heart, lilac ear bows, or custom gift tag...'
                   }
                   className="w-full px-3.5 py-2 rounded-xl border border-[#F0DFE3] bg-white text-xs text-[#2E1F24] placeholder:text-[#9E848C] focus:outline-none focus:border-[#C4364E]"

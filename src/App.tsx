@@ -137,11 +137,8 @@ export default function App() {
     customNotes?: string;
     referencePhotoName?: string;
   }) => {
-    const sizeUpcharge = size.includes('+₹250')
-      ? 250
-      : size.includes('+₹60')
-      ? 60
-      : 0;
+    const upchargeMatch = size.match(/\+₹(\d+)/);
+    const sizeUpcharge = upchargeMatch ? Number(upchargeMatch[1]) : 0;
     const unitPrice = product.price + sizeUpcharge;
     const cartKey = customNotes || referencePhotoName
       ? `${product.id}::${colorway}::${size}::${Date.now()}`
