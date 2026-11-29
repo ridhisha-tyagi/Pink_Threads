@@ -297,26 +297,26 @@ export function CustomStudioSection({
                   disabled={isScanning}
                   onClick={() =>
                     handleLoadSampleAndScan(
-                      '/src/assets/images/product_rosebud_tote_1795888905624.jpg'
+                      '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.26_AM_8645831f.jpeg'
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#EADCE0] bg-[#FDFBFA] hover:bg-[#F9F2F4] text-xs font-medium text-[#2D2327] transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#EADCE0] bg-[#FDF8F2] hover:bg-[#FAD6DE]/40 text-xs font-medium text-[#2E1F24] transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
                 >
-                  <Camera className="w-3.5 h-3.5 text-[#A64D69]" />
-                  Scan Floral Tote
+                  <Camera className="w-3.5 h-3.5 text-[#C4364E]" />
+                  Scan 5" Replica
                 </button>
                 <button
                   type="button"
                   disabled={isScanning}
                   onClick={() =>
                     handleLoadSampleAndScan(
-                      '/src/assets/images/product_peony_cushion_1795888906725.jpg'
+                      '/src/assets/images/product_rosebud_tote_1795888905624.jpg'
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#EADCE0] bg-[#FDFBFA] hover:bg-[#F9F2F4] text-xs font-medium text-[#2D2327] transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#EADCE0] bg-[#FDF8F2] hover:bg-[#FAD6DE]/40 text-xs font-medium text-[#2E1F24] transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
                 >
-                  <Camera className="w-3.5 h-3.5 text-[#A64D69]" />
-                  Scan Scalloped Cushion
+                  <Camera className="w-3.5 h-3.5 text-[#C4364E]" />
+                  Scan Floral Tote
                 </button>
               </div>
             </div>
@@ -394,7 +394,7 @@ export function CustomStudioSection({
                   <div>
                     <span className="block text-xs text-[#6B585F]">Estimated Custom Quote</span>
                     <span className="font-display text-2xl font-semibold text-[#2D2327] tabular-nums">
-                      ${analysis.estimatedPriceMin} – ${analysis.estimatedPriceMax}
+                      ₹{analysis.estimatedPriceMin} – ₹{analysis.estimatedPriceMax}
                     </span>
                   </div>
                   <div className="text-right">
@@ -430,8 +430,8 @@ export function CustomStudioSection({
                             className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-[#EADCE0] hover:border-[#A64D69] bg-white text-left text-xs transition-colors"
                           >
                             <span className="font-medium text-[#2D2327]">{matched.name}</span>
-                            <span className="inline-flex items-center gap-1 text-[#A64D69] tabular-nums">
-                              ${matched.price}
+                            <span className="inline-flex items-center gap-1 text-[#C4364E] tabular-nums">
+                              ₹{matched.price}
                               <ArrowUpRight className="w-3.5 h-3.5" />
                             </span>
                           </button>
@@ -465,8 +465,8 @@ export function CustomStudioSection({
               </div>
               <div className="text-right">
                 <span className="block text-xs text-[#6B585F]">Live Commission Estimate</span>
-                <span className="font-display text-3xl font-semibold text-[#A64D69] tabular-nums">
-                  ${estimatedPrice}
+                <span className="font-display text-3xl font-semibold text-[#C4364E] tabular-nums">
+                  ₹{estimatedPrice}
                 </span>
               </div>
             </div>
@@ -548,7 +548,7 @@ export function CustomStudioSection({
                 >
                   {CATALOG_PRODUCTS.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} (Base ${p.price})
+                      {p.name} (Base ₹{p.price})
                     </option>
                   ))}
                 </select>
@@ -643,7 +643,7 @@ export function CustomStudioSection({
               >
                 {addedBanner
                   ? 'Added Custom Piece to Bag'
-                  : `Add Custom Piece to Bag — $${estimatedPrice}`}
+                  : `Add Custom Piece to Bag — ₹${estimatedPrice}`}
               </button>
             </div>
           </div>

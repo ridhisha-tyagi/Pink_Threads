@@ -6,7 +6,9 @@ import { GoogleGenAI, Type } from '@google/genai';
 import {
   CATALOG_PRODUCTS,
   CUSTOMIZATION_TIERS,
+  FREE_SHIPPING_THRESHOLD,
   INITIAL_REVIEWS,
+  STANDARD_SHIPPING_FEE,
   type Review,
 } from './src/data/catalog.ts';
 
@@ -72,7 +74,7 @@ const ALLOWED_MIME_TYPES = new Set([
 function buildCatalogReferenceText(): string {
   return CATALOG_PRODUCTS.map(
     (p) =>
-      `- ID: ${p.id} | Name: ${p.name} | Category: ${p.category} | Price: $${p.price} | Material: ${p.material} | Stitch: ${p.stitchStyle} | LeadTime: ${p.leadTimeDays} days`
+      `- ID: ${p.id} | Name: ${p.name} | Category: ${p.category} | Price: ₹${p.price} | Material: ${p.material} | Stitch: ${p.stitchStyle} | LeadTime: ${p.leadTimeDays} days`
   ).join('\n');
 }
 
@@ -99,10 +101,10 @@ function normalizeAnalysisPayload(
     ? raw.similarProductIds.filter((id) => typeof id === 'string' && validIds.has(id)).slice(0, 3)
     : [];
 
-  const minPrice = Math.max(20, Math.min(450, Math.round(Number(raw.estimatedPriceMin) || 55)));
+  const minPrice = Math.max(300, Math.min(8000, Math.round(Number(raw.estimatedPriceMin) || 650)));
   const maxPrice = Math.max(
-    minPrice + 10,
-    Math.min(550, Math.round(Number(raw.estimatedPriceMax) || minPrice + 25))
+    minPrice + 100,
+    Math.min(10000, Math.round(Number(raw.estimatedPriceMax) || minPrice + 300))
   );
   const tier =
     raw.recommendedTier === 'minor' ||
@@ -242,7 +244,7 @@ Analyze the uploaded inspiration picture to determine:
 1. Crochet stitch style or silhouette (e.g., Granny Square, Puff Stitch, Filet Lace, Ribbed Chenille, Amigurumi).
 2. Likely yarn material & weight (e.g., Organic Cotton DK, Extra-Fine Merino Wool, Velvet Chenille, Linen-Cotton Blend).
 3. Stitch complexity ("Simple", "Moderate", or "Intricate") and recommended customization tier ("minor", "tailored", or "bespoke").
-4. Cost estimation in USD calibrated strictly against Pink Threads' existing catalog prices:
+4. Cost estimation in INR (₹) calibrated strictly against Pink Threads' existing catalog prices:
 ${buildCatalogReferenceText()}
 5. Estimated crafting lead time in days, 3-4 pastel color names inspired by the photo, practical artisan notes (suggestions for floral motifs, strap reinforcement, or yarn swap), and 1-3 matching product IDs from the catalog above.
 
@@ -487,7 +489,12 @@ app.post('/api/orders', (req, res) => {
         res.status(400).json({ error: 'One or more items in your bag could not be verified.' });
         return;
       }
-      const sizeUpcharge = String(rawItem?.size || '').includes('+$14') ? 14 : 0;
+      const sizeText = String(rawItem?.size || '');
+      const sizeUpcharge = sizeText.includes('+₹250')
+        ? 250
+        : sizeText.includes('+₹60')
+        ? 60
+        : 0;
       const unitPrice = product.price + sizeUpcharge;
       subtotal += unitPrice * quantity;
       maxLeadDays = Math.max(maxLeadDays, product.leadTimeDays);
@@ -495,15 +502,13 @@ app.post('/api/orders', (req, res) => {
         title: product.name,
         quantity,
         unitPrice,
-        variantLabel: `${String(rawItem?.colorway || product.colorways[0].name).slice(0, 40)} · ${String(
-          rawItem?.size || product.sizes[0]
-        ).slice(0, 40)}`,
+        variantLabel: `${String(rawItem?.colorway || product.colorways[0].name).slice(0, 40)} · ${sizeText.slice(0, 40) || product.sizes[0]}`,
         isCustom: false,
       });
     }
   }
 
-  const shippingFee = subtotal >= 75 ? 0 : 8;
+  const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
   const total = subtotal + shippingFee;
   const orderNumber = `PT-${Math.floor(1040 + Math.random() * 8900)}`;
 

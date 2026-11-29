@@ -93,8 +93,8 @@ export function ReviewsSection({ reviews, onReviewAdded }: ReviewsSectionProps) 
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Interactive category segmented tabs */}
-            <div className="inline-flex items-center p-1 rounded-full bg-[#F6E2E7] gap-1">
-              {(['All', 'Accessories', 'Home Decor'] as const).map((cat) => (
+            <div className="inline-flex flex-wrap items-center p-1 rounded-full bg-[#F6E2E7] gap-1">
+              {(['All', 'Dolls & Plushies', 'Apparel', 'Accessories', 'Home Decor'] as const).map((cat) => (
                 <button
                   key={cat}
                   type="button"

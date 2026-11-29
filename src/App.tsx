@@ -22,6 +22,7 @@ import {
   BotanicalSprig,
   FourPointBloom,
   FloralSectionDivider,
+  ProductCardSlideshow,
   ProductVisual,
 } from './components/FloralAccents';
 import { ProductModal } from './components/ProductModal';
@@ -48,16 +49,20 @@ export default function App() {
     search: '',
     category: 'All',
     material: 'All',
-    maxPrice: 200,
+    maxPrice: 5000,
     sortBy: 'featured',
   });
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [favoriteIds, setFavoriteIds] = useState<string[]>(['pt-rosebud-tote', 'pt-cloud-coasters']);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([
+    'pt-custom-replica-doll',
+    'pt-rosebud-tote',
+  ]);
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [openModalWithVideo, setOpenModalWithVideo] = useState(false);
   const [reviews, setReviews] = useState<Review[]>(INITIAL_REVIEWS);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [lastOrder, setLastOrder] = useState<OrderConfirmation | null>(null);
@@ -122,15 +127,25 @@ export default function App() {
     colorway,
     size,
     quantity,
+    customNotes,
+    referencePhotoName,
   }: {
     product: Product;
     colorway: string;
     size: string;
     quantity: number;
+    customNotes?: string;
+    referencePhotoName?: string;
   }) => {
-    const sizeUpcharge = size.includes('+$14') ? 14 : 0;
+    const sizeUpcharge = size.includes('+₹250')
+      ? 250
+      : size.includes('+₹60')
+      ? 60
+      : 0;
     const unitPrice = product.price + sizeUpcharge;
-    const cartKey = `${product.id}::${colorway}::${size}`;
+    const cartKey = customNotes || referencePhotoName
+      ? `${product.id}::${colorway}::${size}::${Date.now()}`
+      : `${product.id}::${colorway}::${size}`;
 
     setCart((prev) => {
       const existing = prev.find((i) => i.cartKey === cartKey);
@@ -152,7 +167,10 @@ export default function App() {
           variantLabel: `${colorway} · ${size}`,
           colorway,
           size,
+          customNotes,
+          referencePhotoName,
           imageUrl: product.imageUrl,
+          videoUrl: product.videoUrl,
           illustrationVariant: product.illustrationVariant,
         },
       ];
@@ -190,7 +208,7 @@ export default function App() {
       search: '',
       category: 'All',
       material: 'All',
-      maxPrice: 200,
+      maxPrice: 5000,
       sortBy: 'featured',
     });
   };
@@ -277,7 +295,7 @@ export default function App() {
               <div className="px-5 sm:px-9 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#2B4735]">
                 <span>
                   <strong>{lastOrder.status}</strong> · {lastOrder.paymentDetailSummary} · Total{' '}
-                  <span className="tabular-nums">${lastOrder.total}</span>
+                  <span className="tabular-nums">₹{lastOrder.total}</span>
                 </span>
                 <button
                   type="button"
@@ -362,21 +380,21 @@ export default function App() {
             <div className="bg-[#FDF3F5] border border-[#F0DFE3] rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
                 {/* Search input */}
-                <div className="lg:col-span-5 relative">
+                <div className="lg:col-span-4 relative">
                   <Search className="w-4 h-4 text-[#6C555D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
                     value={filters.search}
                     onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))}
-                    placeholder="Search totes, cushions, cotton, daisy..."
+                    placeholder="Search tops, plushies, totes, cotton..."
                     aria-label="Search crochet products"
                     className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#F0DFE3] bg-white text-sm text-[#2E1F24] placeholder:text-[#9E848C] focus:outline-none focus:border-[#C4364E]"
                   />
                 </div>
 
                 {/* Category Segmented Tabs */}
-                <div className="lg:col-span-4 flex items-center gap-1 p-1 rounded-full bg-[#F6E2E7]">
-                  {(['All', 'Accessories', 'Home Decor'] as const).map((cat) => {
+                <div className="lg:col-span-6 flex items-center gap-1 p-1 rounded-full bg-[#F6E2E7] overflow-x-auto">
+                  {(['All', 'Dolls & Plushies', 'Apparel', 'Accessories', 'Home Decor'] as const).map((cat) => {
                     const active = filters.category === cat;
                     return (
                       <button
@@ -398,7 +416,7 @@ export default function App() {
                 </div>
 
                 {/* Sort dropdown */}
-                <div className="lg:col-span-3">
+                <div className="lg:col-span-2">
                   <select
                     aria-label="Sort products"
                     value={filters.sortBy}
@@ -408,7 +426,7 @@ export default function App() {
                         sortBy: e.target.value as FilterState['sortBy'],
                       }))
                     }
-                    className="w-full px-4 py-2.5 rounded-full border border-[#F0DFE3] bg-white text-xs font-medium text-[#2E1F24] focus:outline-none focus:border-[#C4364E]"
+                    className="w-full px-3.5 py-2.5 rounded-full border border-[#F0DFE3] bg-white text-xs font-medium text-[#2E1F24] focus:outline-none focus:border-[#C4364E]"
                   >
                     <option value="featured">Sort: Featured</option>
                     <option value="price-asc">Price: Low to High</option>
@@ -452,9 +470,9 @@ export default function App() {
                     }
                     className="px-3.5 py-1.5 rounded-full border border-[#F0DFE3] bg-white text-xs text-[#2E1F24] focus:outline-none focus:border-[#C4364E]"
                   >
-                    <option value={200}>Any Price</option>
-                    <option value={50}>Under $50</option>
-                    <option value={75}>Under $75</option>
+                    <option value={5000}>Any Price</option>
+                    <option value={600}>Under ₹600</option>
+                    <option value={1300}>Under ₹1,300</option>
                   </select>
 
                   <button
@@ -479,7 +497,7 @@ export default function App() {
                   filters.search ||
                   filters.category !== 'All' ||
                   filters.material !== 'All' ||
-                  filters.maxPrice < 200) && (
+                  filters.maxPrice < 5000) && (
                   <button
                     type="button"
                     onClick={resetFilters}
@@ -543,20 +561,14 @@ export default function App() {
                           />
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => setActiveProduct(product)}
-                          className="w-full h-full rounded-xl overflow-hidden block text-left"
-                          aria-label={`Inspect ${product.name}`}
-                        >
-                          <ProductVisual
-                            imageUrl={product.imageUrl}
-                            illustrationVariant={product.illustrationVariant}
-                            alt={product.name}
-                            pastelBg={pastelBg}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                        </button>
+                        <ProductCardSlideshow
+                          product={product}
+                          pastelBg={pastelBg}
+                          onOpenModal={(startWithVideo) => {
+                            setOpenModalWithVideo(startWithVideo);
+                            setActiveProduct(product);
+                          }}
+                        />
                       </div>
 
                       {/* Clean Bottom Info + Circular + Quick-Add matching reference */}
@@ -567,7 +579,10 @@ export default function App() {
                           </p>
                           <button
                             type="button"
-                            onClick={() => setActiveProduct(product)}
+                            onClick={() => {
+                              setOpenModalWithVideo(false);
+                              setActiveProduct(product);
+                            }}
                             className="text-left block w-full mt-0.5"
                           >
                             <h3 className="text-[15px] font-semibold text-[#2E1F24] group-hover:text-[#C4364E] transition-colors truncate">
@@ -576,7 +591,7 @@ export default function App() {
                           </button>
                           <div className="flex items-center gap-2 mt-1">
                             <span className="text-sm font-semibold text-[#C4364E] tabular-nums">
-                              ${product.price}
+                              ₹{product.price}
                             </span>
                             <span className="inline-flex items-center gap-0.5 text-xs text-[#6C555D] tabular-nums">
                               <Star className="w-3 h-3 fill-[#C4364E] text-[#C4364E]" />
@@ -587,14 +602,20 @@ export default function App() {
 
                         <button
                           type="button"
-                          onClick={() =>
+                          onClick={() => {
+                            if (product.requiresPhotoUpload) {
+                              setOpenModalWithVideo(false);
+                              setActiveProduct(product);
+                              showToast('Please upload your dog’s photo to add this replica');
+                              return;
+                            }
                             handleAddStandardProduct({
                               product,
                               colorway: product.colorways[0]?.name ?? 'Classic',
                               size: product.sizes[0] ?? 'Standard',
                               quantity: 1,
-                            })
-                          }
+                            });
+                          }}
                           aria-label={`Quick add ${product.name} to bag`}
                           className="w-9 h-9 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white flex items-center justify-center transition-colors shrink-0 shadow-sm"
                         >
@@ -613,7 +634,7 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FBE9D7]/60 border border-[#F0DFE3] rounded-2xl p-6 sm:p-8">
               <div className="lg:col-span-5 aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAD6DE]">
                 <ProductVisual
-                  imageUrl={CATALOG_PRODUCTS[1].imageUrl}
+                  imageUrl={CATALOG_PRODUCTS.find((p) => p.id === 'pt-meadow-throw')?.imageUrl}
                   alt="Handmade pastel crochet throw blanket draped on linen bench"
                   className="w-full h-full object-cover"
                 />
@@ -641,7 +662,7 @@ export default function App() {
               <div className="lg:col-span-2 hidden lg:flex flex-col items-center justify-center gap-3">
                 <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#CDE4F5] p-2">
                   <ProductVisual
-                    imageUrl={CATALOG_PRODUCTS[4].imageUrl}
+                    imageUrl={CATALOG_PRODUCTS.find((p) => p.id === 'pt-cloud-coasters')?.imageUrl}
                     alt="Blossom petal crochet coasters beside ceramic teacup"
                     className="w-full h-full object-cover rounded-xl"
                   />
@@ -711,7 +732,11 @@ export default function App() {
       {/* Modals & Drawers */}
       <ProductModal
         product={activeProduct}
-        onClose={() => setActiveProduct(null)}
+        initialShowVideo={openModalWithVideo}
+        onClose={() => {
+          setActiveProduct(null);
+          setOpenModalWithVideo(false);
+        }}
         onAddToCart={handleAddStandardProduct}
       />
 

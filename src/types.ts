@@ -15,7 +15,9 @@ export interface CartItem {
   tierId?: 'minor' | 'tailored' | 'bespoke';
   customizationPct?: number;
   customNotes?: string;
+  referencePhotoName?: string;
   imageUrl?: string;
+  videoUrl?: string;
   illustrationVariant?: 'scarf' | 'pouch' | 'runner';
 }
 

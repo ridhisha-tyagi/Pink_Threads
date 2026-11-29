@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Lock,
 } from 'lucide-react';
+import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from '../data/catalog';
 import type { CartItem, OrderConfirmation } from '../types';
 
 interface CheckoutModalProps {
@@ -47,7 +48,8 @@ export function CheckoutModal({
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const shippingFee = subtotal >= 75 || subtotal === 0 ? 0 : 8;
+  const shippingFee =
+    subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
   const total = subtotal + shippingFee;
 
   const formatCard = (val: string) => {
@@ -193,7 +195,7 @@ export function CheckoutModal({
                       <span className="block text-xs text-[#6B585F]">{item.variantLabel}</span>
                     </div>
                     <span className="font-medium tabular-nums">
-                      ${item.unitPrice * item.quantity}
+                      ₹{item.unitPrice * item.quantity}
                     </span>
                   </div>
                 ))}
@@ -202,17 +204,17 @@ export function CheckoutModal({
               <div className="pt-3 border-t border-[#EADCE0] space-y-1 text-sm">
                 <div className="flex justify-between text-[#6B585F]">
                   <span>Subtotal</span>
-                  <span className="tabular-nums">${confirmedOrder.subtotal}</span>
+                  <span className="tabular-nums">₹{confirmedOrder.subtotal}</span>
                 </div>
                 <div className="flex justify-between text-[#6B585F]">
                   <span>Shipping</span>
                   <span className="tabular-nums">
-                    {confirmedOrder.shippingFee === 0 ? 'Free' : `$${confirmedOrder.shippingFee}`}
+                    {confirmedOrder.shippingFee === 0 ? 'Free' : `₹${confirmedOrder.shippingFee}`}
                   </span>
                 </div>
                 <div className="flex justify-between font-semibold text-[#2D2327] text-base pt-2 border-t border-[#EADCE0]">
                   <span>Total</span>
-                  <span className="tabular-nums">${confirmedOrder.total}</span>
+                  <span className="tabular-nums">₹{confirmedOrder.total}</span>
                 </div>
               </div>
             </div>
@@ -465,7 +467,7 @@ export function CheckoutModal({
                       />
                       <p className="text-[11px] text-[#6B585F]">
                         Instant verification request sent to your UPI app for{' '}
-                        <strong className="text-[#2D2327] tabular-nums">${total}</strong>.
+                        <strong className="text-[#2D2327] tabular-nums">₹{total}</strong>.
                       </p>
                     </div>
                   </div>
@@ -493,10 +495,10 @@ export function CheckoutModal({
                 {paymentMethod === 'cod' && (
                   <div className="p-4 rounded-xl bg-[#F9F2F4] border border-[#EADCE0] space-y-1.5 text-xs text-[#4A3B41]">
                     <p className="font-semibold text-[#2D2327]">
-                      Cash on Delivery — Total Payable at Doorstep: <span className="tabular-nums">${total}</span>
+                      Cash on Delivery — Total Payable at Doorstep: <span className="tabular-nums">₹{total}</span>
                     </p>
                     <p>
-                      Free delivery applies automatically on orders $75+. Please keep your phone
+                      Free delivery applies automatically on orders ₹{FREE_SHIPPING_THRESHOLD}+. Please keep your phone
                       number reachable for courier arrival confirmation.
                     </p>
                   </div>
@@ -521,7 +523,7 @@ export function CheckoutModal({
                         <p className="text-xs text-[#6B585F] truncate">{item.variantLabel}</p>
                       </div>
                       <span className="font-medium text-[#2D2327] tabular-nums shrink-0">
-                        ${item.unitPrice * item.quantity}
+                        ₹{item.unitPrice * item.quantity}
                       </span>
                     </div>
                   ))}
@@ -530,17 +532,17 @@ export function CheckoutModal({
                 <div className="pt-4 border-t border-[#EADCE0] space-y-2 text-sm">
                   <div className="flex justify-between text-[#6B585F]">
                     <span>Subtotal</span>
-                    <span className="tabular-nums">${subtotal}</span>
+                    <span className="tabular-nums">₹{subtotal}</span>
                   </div>
                   <div className="flex justify-between text-[#6B585F]">
                     <span>Tracked Shipping</span>
                     <span className="tabular-nums">
-                      {shippingFee === 0 ? 'Free ($75+ threshold)' : `$${shippingFee}`}
+                      {shippingFee === 0 ? `Free (₹${FREE_SHIPPING_THRESHOLD}+ threshold)` : `₹${shippingFee}`}
                     </span>
                   </div>
                   <div className="flex justify-between text-base font-semibold text-[#2D2327] pt-2 border-t border-[#EADCE0]">
                     <span>Total Due</span>
-                    <span className="tabular-nums">${total}</span>
+                    <span className="tabular-nums">₹{total}</span>
                   </div>
                 </div>
 
@@ -553,13 +555,13 @@ export function CheckoutModal({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 px-5 rounded-lg bg-[#A64D69] hover:bg-[#8A3A53] disabled:opacity-60 text-white text-sm font-medium transition-colors"
+                  className="w-full py-3 px-5 rounded-full bg-[#C4364E] hover:bg-[#A6293F] disabled:opacity-60 text-white text-sm font-medium transition-colors"
                 >
                   {submitting
                     ? 'Verifying & Confirming...'
                     : paymentMethod === 'cod'
-                    ? `Confirm COD Order — $${total}`
-                    : `Pay Securely — $${total}`}
+                    ? `Confirm COD Order — ₹${total}`
+                    : `Pay Securely — ₹${total}`}
                 </button>
 
                 <div className="flex items-center justify-center gap-2 text-xs text-[#6B585F]">

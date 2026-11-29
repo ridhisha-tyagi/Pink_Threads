@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Flower2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Flower2, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import type { Product } from '../data/catalog';
 
 export function BotanicalSprig({ className = 'w-6 h-6 text-[#C4364E]' }: { className?: string }) {
   return (
@@ -163,12 +164,14 @@ export function EditorialCrochetIllustration({
 
 export function ProductVisual({
   imageUrl,
+  videoUrl,
   illustrationVariant,
   alt,
   pastelBg = '#FAD6DE',
   className = 'w-full h-full object-cover',
 }: {
   imageUrl?: string;
+  videoUrl?: string;
   illustrationVariant?: 'scarf' | 'pouch' | 'runner';
   alt: string;
   pastelBg?: string;
@@ -182,6 +185,20 @@ export function ProductVisual({
         variant={illustrationVariant}
         title={alt}
         pastelBg={pastelBg}
+      />
+    );
+  }
+
+  if (!imageUrl && videoUrl) {
+    return (
+      <video
+        src={videoUrl}
+        aria-label={alt}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className={className}
       />
     );
   }
@@ -206,5 +223,164 @@ export function ProductVisual({
       onError={() => setHasError(true)}
       className={className}
     />
+  );
+}
+
+export interface MediaSlide {
+  type: 'photo' | 'video';
+  src: string;
+}
+
+export function buildProductMediaSlides(product: Product): MediaSlide[] {
+  const photos =
+    product.galleryImages && product.galleryImages.length > 0
+      ? product.galleryImages
+      : product.imageUrl
+      ? [product.imageUrl]
+      : [];
+  const videos =
+    product.galleryVideos && product.galleryVideos.length > 0
+      ? product.galleryVideos
+      : product.videoUrl
+      ? [product.videoUrl]
+      : [];
+
+  return [
+    ...photos.map((src) => ({ type: 'photo' as const, src })),
+    ...videos.map((src) => ({ type: 'video' as const, src })),
+  ];
+}
+
+export function ProductCardSlideshow({
+  product,
+  pastelBg,
+  onOpenModal,
+}: {
+  product: Product;
+  pastelBg: string;
+  onOpenModal: (startWithVideo: boolean) => void;
+}) {
+  const slides = buildProductMediaSlides(product);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    setSlideIdx(0);
+  }, [product.id]);
+
+  // Auto-advance slideshow gently when product has multiple media items
+  useEffect(() => {
+    if (slides.length <= 1 || isPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [slides.length, isPaused]);
+
+  const activeSlide = slides[slideIdx] ?? slides[0];
+
+  return (
+    <div
+      className="w-full h-full relative rounded-xl overflow-hidden"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <button
+        type="button"
+        onClick={() => onOpenModal(activeSlide?.type === 'video')}
+        className="w-full h-full block text-left"
+        aria-label={`Inspect ${product.name}`}
+      >
+        {activeSlide?.type === 'video' ? (
+          <video
+            key={activeSlide.src}
+            src={activeSlide.src}
+            aria-label={`${product.name} preview clip`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <ProductVisual
+            imageUrl={activeSlide?.src}
+            illustrationVariant={product.illustrationVariant}
+            alt={product.name}
+            pastelBg={pastelBg}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        )}
+      </button>
+
+      {/* Slideshow Prev / Next Arrows & Dots for multi-media products */}
+      {slides.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+            }}
+            aria-label={`Previous media slide for ${product.name}`}
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-[#2E1F24] flex items-center justify-center shadow-sm transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setSlideIdx((prev) => (prev + 1) % slides.length);
+            }}
+            aria-label={`Next media slide for ${product.name}`}
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-[#2E1F24] flex items-center justify-center shadow-sm transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+
+          {/* Bottom slide indicator dots */}
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-sm shadow-sm">
+            {slides.map((s, idx) => (
+              <button
+                key={`${s.src}-${idx}`}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSlideIdx(idx);
+                }}
+                aria-label={`Show ${s.type} ${idx + 1} for ${product.name}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === slideIdx
+                    ? 'w-4 bg-[#C4364E]'
+                    : 'w-1.5 bg-[#C4364E]/35 hover:bg-[#C4364E]/65'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* Top-left video switch button when product includes video slides */}
+      {product.videoUrl && activeSlide?.type !== 'video' && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            const vidIndex = slides.findIndex((s) => s.type === 'video');
+            if (vidIndex >= 0) setSlideIdx(vidIndex);
+          }}
+          aria-label={`Switch card preview to video for ${product.name}`}
+          className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 hover:bg-white text-[11px] font-semibold text-[#C4364E] shadow-sm transition-colors"
+        >
+          <Play className="w-3 h-3 fill-current" />
+          Video
+        </button>
+      )}
+    </div>
   );
 }
