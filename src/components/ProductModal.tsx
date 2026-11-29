@@ -244,63 +244,67 @@ export function ProductModal({
               {product.fullDescription}
             </p>
 
-            {/* Colorway / Edition Selection */}
-            <div className="mt-5">
-              <div className="flex items-center justify-between text-xs mb-2">
-                <span className="font-medium text-[#2E1F24]">Look & Colorway</span>
-                <span className="text-[#6C555D]">{selectedColor}</span>
+            {/* Colorway / Edition Selection (only when multiple options exist) */}
+            {product.colorways.length > 1 && (
+              <div className="mt-5">
+                <div className="flex items-center justify-between text-xs mb-2">
+                  <span className="font-medium text-[#2E1F24]">Look & Colorway</span>
+                  <span className="text-[#6C555D]">{selectedColor}</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {product.colorways.map((cw) => {
+                    const active = selectedColor === cw.name;
+                    return (
+                      <button
+                        key={cw.name}
+                        type="button"
+                        onClick={() => setSelectedColor(cw.name)}
+                        className={`inline-flex items-center gap-2 px-3 py-2 rounded-full border text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
+                          active
+                            ? 'border-[#C4364E] bg-[#FAD6DE]/45 text-[#2E1F24]'
+                            : 'border-[#F0DFE3] bg-white text-[#6C555D] hover:border-[#C4364E]/50'
+                        }`}
+                      >
+                        <span
+                          className="w-3 h-3 rounded-full border border-black/10 shrink-0"
+                          style={{ backgroundColor: cw.hex }}
+                        />
+                        {cw.name}
+                        {active && <Check className="w-3.5 h-3.5 text-[#C4364E]" />}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {product.colorways.map((cw) => {
-                  const active = selectedColor === cw.name;
-                  return (
-                    <button
-                      key={cw.name}
-                      type="button"
-                      onClick={() => setSelectedColor(cw.name)}
-                      className={`inline-flex items-center gap-2 px-3 py-2 rounded-full border text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
-                        active
-                          ? 'border-[#C4364E] bg-[#FAD6DE]/45 text-[#2E1F24]'
-                          : 'border-[#F0DFE3] bg-white text-[#6C555D] hover:border-[#C4364E]/50'
-                      }`}
-                    >
-                      <span
-                        className="w-3 h-3 rounded-full border border-black/10 shrink-0"
-                        style={{ backgroundColor: cw.hex }}
-                      />
-                      {cw.name}
-                      {active && <Check className="w-3.5 h-3.5 text-[#C4364E]" />}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            )}
 
-            {/* Size / Option Selection */}
-            <div className="mt-4">
-              <span className="block text-xs font-medium text-[#2E1F24] mb-2">
-                Size & Option
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {product.sizes.map((size) => {
-                  const active = selectedSize === size;
-                  return (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setSelectedSize(size)}
-                      className={`px-3.5 py-2 rounded-full border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                        active
-                          ? 'border-[#C4364E] bg-[#C4364E] text-white'
-                          : 'border-[#F0DFE3] bg-white text-[#2E1F24] hover:bg-[#FAD6DE]/30'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  );
-                })}
+            {/* Size / Option Selection (only when multiple options exist) */}
+            {product.sizes.length > 1 && (
+              <div className="mt-4">
+                <span className="block text-xs font-medium text-[#2E1F24] mb-2">
+                  Size & Option
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {product.sizes.map((size) => {
+                    const active = selectedSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`px-3.5 py-2 rounded-full border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                          active
+                            ? 'border-[#C4364E] bg-[#C4364E] text-white'
+                            : 'border-[#F0DFE3] bg-white text-[#2E1F24] hover:bg-[#FAD6DE]/30'
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Photo & Look Customization for Person / Pet Replicas */}
             {product.supportsPhotoCustomization && (
@@ -368,7 +372,7 @@ export function ProductModal({
               </div>
             )}
 
-            {/* Custom Color Note Input for Bouquets & Plushies */}
+            {/* Custom Color / Flower Count Note Input (only where specified) */}
             {product.supportsColorNote && (
               <div className="mt-4 p-4 rounded-2xl bg-[#FAD6DE]/35 border border-[#F0DFE3] space-y-2">
                 <label
@@ -379,41 +383,9 @@ export function ProductModal({
                     ? 'Customize Your 6 Rose & Ribbon Colors (Optional)'
                     : product.id === 'pt-spiderman-stem'
                     ? 'Customize Spiderman, Wrap & Ribbon Colors (Optional)'
-                    : product.id === 'pt-hanuman-ji-figure'
-                    ? 'Customize Dhoti Shade or Gift Note (Optional)'
-                    : product.id === 'pt-small-sunflower'
-                    ? 'Customize Ribbon Color or Gift Note (Optional)'
-                    : product.id === 'pt-tiny-chick-keychain'
-                    ? 'Customize Hood Color or Clasp Note (Optional)'
-                    : product.id === 'pt-strawberries-cigs-keychain'
-                    ? 'Customize Flower Color or Gift Note (Optional)'
                     : product.id === 'pt-crochet-bow-keychain'
-                    ? 'Customize Bow Color or Edge Detail (Optional)'
-                    : product.id === 'pt-mini-spiderman-plush'
-                    ? 'Customize Suit Edition or Gift Note (Optional)'
-                    : product.id === 'pt-mr-bean-teddy'
-                    ? 'Customize Mini Scarf, Bow or Gift Note (Optional)'
-                    : product.id === 'pt-vir18-keychain'
-                    ? 'Customize Jersey Name, Number or Team Colors (Optional)'
-                    : product.id === 'pt-mushroom-bunny-keychain'
-                    ? 'Customize Beaded Name Necklace & Hat Color (Optional)'
-                    : product.id === 'pt-lilac-halter-top'
-                    ? 'Custom Measurements, Length or Color Notes (Optional)'
-                    : product.id === 'pt-no-face-plush'
-                    ? 'Customize Mask Accent or Gift Note (Optional)'
-                    : product.id === 'pt-couple-star-moon-keychain'
-                    ? 'Customize Moon/Star Colors or Gift Note (Optional)'
-                    : product.id === 'pt-sunflower-bouquet'
-                    ? 'Request Extra Flowers (₹200/pc) or Wrap Color (Optional)'
-                    : product.id === 'pt-lavender-orchids-bouquet'
-                    ? 'Customize Orchid Shade, Ribbon or Gift Note (Optional)'
-                    : product.id === 'pt-spiderman-keychain'
-                    ? 'Customize Suit Colors or Gift Note (Optional)'
-                    : product.id === 'pt-single-crochet-rose'
-                    ? 'Customize Rose Shade, Ribbon or Gift Note (Optional)'
-                    : product.id === 'pt-blush-tulip-daisy-bouquet'
-                    ? 'Customize Flower Shades, Wrap or Gift Note (Optional)'
-                    : 'Customize Heart & Ribbon Colors (Optional)'}
+                    ? 'Customize Bow Color (Optional)'
+                    : 'Request Extra Flowers (₹200/pc) (Optional)'}
                 </label>
                 <input
                   id="bouquet-color-notes"
@@ -425,41 +397,9 @@ export function ProductModal({
                       ? 'e.g. 3 pastel pink, 3 ivory roses with blush wrapping...'
                       : product.id === 'pt-spiderman-stem'
                       ? 'e.g. classic red mask, pastel pink Spider-Gwen, or custom ribbon...'
-                      : product.id === 'pt-hanuman-ji-figure'
-                      ? 'e.g. bright saffron dhoti, festive gift card message...'
-                      : product.id === 'pt-small-sunflower'
-                      ? 'e.g. pastel pink ribbon, kraft wrap, or custom gift tag...'
-                      : product.id === 'pt-tiny-chick-keychain'
-                      ? 'e.g. lavender hood, blush pink scarf, or bulk party tags...'
-                      : product.id === 'pt-strawberries-cigs-keychain'
-                      ? 'e.g. white daisy flower, pastel pink strawberry, or gift note...'
                       : product.id === 'pt-crochet-bow-keychain'
-                      ? 'e.g. pastel lilac bow, sage green, or white scalloped trim...'
-                      : product.id === 'pt-mini-spiderman-plush'
-                      ? 'e.g. classic red & blue, Miles black suit, or gift tag note...'
-                      : product.id === 'pt-mr-bean-teddy'
-                      ? 'e.g. tiny pastel scarf, red bow tie, or birthday gift note...'
-                      : product.id === 'pt-vir18-keychain'
-                      ? 'e.g. custom initials & number, blue jersey, or gift tag...'
-                      : product.id === 'pt-mushroom-bunny-keychain'
-                      ? 'e.g. name beads "RIYA", pastel pink hat, or flower beads...'
-                      : product.id === 'pt-lilac-halter-top'
-                      ? 'e.g. bust 34 in, slightly longer torso, or buttercream shade...'
-                      : product.id === 'pt-no-face-plush'
-                      ? 'e.g. blush cheek markings, tiny gold heart, or gift note...'
-                      : product.id === 'pt-couple-star-moon-keychain'
-                      ? 'e.g. pastel pink star & cream moon, initials note...'
-                      : product.id === 'pt-sunflower-bouquet'
-                      ? 'e.g. 8 sunflowers, pink florist paper, or handwritten card...'
-                      : product.id === 'pt-lavender-orchids-bouquet'
-                      ? 'e.g. pastel pink petals, blush satin bow, or gift message...'
-                      : product.id === 'pt-spiderman-keychain'
-                      ? 'e.g. classic red & blue, Miles black suit, or gift tag...'
-                      : product.id === 'pt-single-crochet-rose'
-                      ? 'e.g. pastel pink rose, white satin bow, or gift note...'
-                      : product.id === 'pt-blush-tulip-daisy-bouquet'
-                      ? 'e.g. pastel pink tulip, extra daisies, or handwritten note...'
-                      : 'e.g. baby blue heart, lilac ear bows, or custom gift tag...'
+                      ? 'e.g. pastel lilac bow, sage green, or blush pink...'
+                      : 'e.g. 8 sunflowers total (extra blooms at ₹200 each)...'
                   }
                   className="w-full px-3.5 py-2 rounded-xl border border-[#F0DFE3] bg-white text-xs text-[#2E1F24] placeholder:text-[#9E848C] focus:outline-none focus:border-[#C4364E]"
                 />

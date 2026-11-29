@@ -1,6 +1,6 @@
 {
   "name": "Pink Threads",
-  "description": "Whimsical handmade crochet boutique featuring pastel accessories, cozy home decor, AI inspiration scanner, custom commissions, and multi-gateway checkout.",
+  "description": "Handmade crochet studio offering everlasting flower bouquets, custom person and pet dog photo replicas, character plushies, pocket keychains, and crochet tops.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

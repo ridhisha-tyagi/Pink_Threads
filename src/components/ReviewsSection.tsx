@@ -162,7 +162,7 @@ export function ReviewsSection({ reviews, onReviewAdded }: ReviewsSectionProps) 
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="e.g. Seattle"
+                  placeholder="e.g. Bengaluru"
                   className="w-full px-3.5 py-2 rounded-lg border border-[#EADCE0] bg-[#FDFBFA] text-sm focus:outline-none focus:border-[#A64D69]"
                 />
               </div>
@@ -196,7 +196,7 @@ export function ReviewsSection({ reviews, onReviewAdded }: ReviewsSectionProps) 
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Gorgeous stitch tension and dreamy blush yarn"
+                  placeholder="e.g. Gorgeous bouquet wrapping and neat crochet petals"
                   className="w-full px-3.5 py-2 rounded-lg border border-[#EADCE0] bg-[#FDFBFA] text-sm focus:outline-none focus:border-[#A64D69]"
                 />
               </div>
@@ -235,7 +235,7 @@ export function ReviewsSection({ reviews, onReviewAdded }: ReviewsSectionProps) 
                 required
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder="Tell future shoppers about yarn softness, packaging, or custom sizing..."
+                placeholder="Tell future shoppers about the stitching, bouquet wrapping, or gifting experience..."
                 className="w-full px-3.5 py-2 rounded-lg border border-[#EADCE0] bg-[#FDFBFA] text-sm focus:outline-none focus:border-[#A64D69]"
               />
             </div>

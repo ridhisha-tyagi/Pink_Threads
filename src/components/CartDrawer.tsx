@@ -78,7 +78,7 @@ export function CartDrawer({
             <div className="py-16 text-center">
               <p className="font-display text-2xl text-[#2E1F24]">Your bag is empty</p>
               <p className="text-sm text-[#6C555D] mt-2">
-                Explore handmade crochet replicas, accessories, home decor, or custom commissions.
+                Explore handmade crochet bouquets, photo replicas, plushies, keychains, and tops.
               </p>
             </div>
           ) : (

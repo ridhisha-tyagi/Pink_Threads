@@ -1,10 +1,6 @@
 export type ProductCategory = 'Dolls & Plushies' | 'Apparel' | 'Accessories' | 'Home Decor';
 
-export type YarnMaterial =
-  | 'Organic Cotton'
-  | 'Merino Wool'
-  | 'Velvet Chenille'
-  | 'Linen-Cotton Blend';
+export type YarnMaterial = 'Organic Cotton' | 'Velvet Chenille';
 
 export interface ProductColorway {
   name: string;
@@ -52,45 +48,9 @@ export interface Review {
   verified: boolean;
 }
 
-export interface CustomTier {
-  id: 'minor' | 'tailored' | 'bespoke';
-  label: string;
-  summary: string;
-  multiplier: number;
-  baseLeadDays: number;
-  maxCustomizationPct: number;
-}
-
 export const CURRENCY_SYMBOL = '₹';
 export const FREE_SHIPPING_THRESHOLD = 1499;
 export const STANDARD_SHIPPING_FEE = 79;
-
-export const CUSTOMIZATION_TIERS: CustomTier[] = [
-  {
-    id: 'minor',
-    label: 'Color & Trim Tweak',
-    summary: 'Adapt an existing Pink Threads silhouette with your pastel palette or scalloped edge.',
-    multiplier: 1.15,
-    baseLeadDays: 6,
-    maxCustomizationPct: 35,
-  },
-  {
-    id: 'tailored',
-    label: 'Tailored Fit & Floral Appliqué',
-    summary: 'Adjust dimensions, stitch density, and add hand-sewn daisy or peony motifs.',
-    multiplier: 1.35,
-    baseLeadDays: 10,
-    maxCustomizationPct: 70,
-  },
-  {
-    id: 'bespoke',
-    label: 'Full Bespoke Creation',
-    summary: 'Original one-of-one crochet piece crafted from your reference photo or sketch.',
-    multiplier: 1.65,
-    baseLeadDays: 16,
-    maxCustomizationPct: 100,
-  },
-];
 
 export const CATALOG_PRODUCTS: Product[] = [
   {
@@ -104,7 +64,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 5,
     rating: 5.0,
     reviewCount: 58,
-    tag: 'Bestseller · Video',
+    tag: 'Custom Photo · Video',
     shortDescription:
       '5-inch handmade crochet replica tailored to your provided photo, hairstyle, skin tone, and outfit.',
     fullDescription:
@@ -117,12 +77,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     videoUrl: '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.06.17_AM_8110a65a.mp4',
     supportsPhotoCustomization: true,
-    colorways: [
-      { name: 'Custom From Your Photo', hex: '#E3B0BC' },
-      { name: 'Crimson Jacket Edition', hex: '#E63946' },
-      { name: 'Pastel Blush Outfit', hex: '#FAD6DE' },
-    ],
-    sizes: ['5-Inch Replica', '5-Inch + Keychain Clasp (+₹60)'],
+    colorways: [{ name: 'Custom From Your Photo', hex: '#E3B0BC' }],
+    sizes: ['5-Inch Replica'],
   },
   {
     id: 'pt-six-rose-bouquet',
@@ -154,7 +110,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       { name: 'All-Crimson Classic', hex: '#C4364E' },
       { name: 'Custom Color Mix', hex: '#CDE4F5' },
     ],
-    sizes: ['6-Rose Bouquet', '6-Rose + Handwritten Note Card'],
+    sizes: ['6-Rose Bouquet'],
   },
   {
     id: 'pt-heart-bunny-plush',
@@ -171,7 +127,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Cloud-soft white chenille rabbit toy with pink ear bows, heart nose, and a cuddly pink crochet heart.',
     fullDescription:
-      'Hand-crocheted in velvety cloud-soft white chenille yarn with floppy lop ears, sweet pink ear bows, a tiny pink heart nose, and a plump pink crochet heart held in its paws. Ultra-plush and gift-ready for birthdays, anniversaries, or cozy nursery shelves.',
+      'Hand-crocheted in velvety cloud-soft white chenille yarn with floppy lop ears, sweet pink ear bows, a tiny pink heart nose, and a plump pink crochet heart held in its paws. Ultra-plush and ready for gifting.',
     careNotes: 'Spot clean gently with mild soap and cool water; air dry flat.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.19_AM_91e840db.jpeg',
     galleryImages: [
@@ -181,13 +137,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     galleryVideos: [
       '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.06.27_AM_62935326.mp4',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'White & Bubblegum Pink', hex: '#F497B6' },
-      { name: 'White & Pastel Blush', hex: '#FAD6DE' },
-      { name: 'White & Lavender Ribbon', hex: '#D8C7EB' },
-    ],
-    sizes: ['Standard Plush (~9 in)', 'Gift Box + Note Card'],
+    colorways: [{ name: 'White & Bubblegum Pink', hex: '#F497B6' }],
+    sizes: ['Standard Plush (~9 in)'],
   },
   {
     id: 'pt-spiderman-stem',
@@ -221,7 +172,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       { name: 'Pastel Pink Spider-Gwen', hex: '#F497B6' },
       { name: 'Custom Color Palette', hex: '#F3B229' },
     ],
-    sizes: ['Single Wrapped Stem (1 pc)', 'With Gift Note Card'],
+    sizes: ['Single Wrapped Stem (1 pc)'],
   },
   {
     id: 'pt-hanuman-ji-figure',
@@ -238,7 +189,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       '5-inch handmade Bal Hanuman Ji crochet figure with golden gada, saffron dhoti, tilak, and tiny gold earrings.',
     fullDescription:
-      'A devotional 5-inch handmade Bal Hanuman Ji amigurumi crafted in soft organic cotton yarn, complete with a golden crocheted gada (mace), saffron-orange dhoti, traditional red tilak, topknot bun, and delicate gold bead accents. Ideal for home altars, car dashboards, or thoughtful festive gifting.',
+      'A devotional 5-inch handmade Bal Hanuman Ji amigurumi crafted in soft organic cotton yarn, complete with a golden crocheted gada (mace), saffron-orange dhoti, traditional red tilak, topknot bun, and delicate gold bead accents.',
     careNotes: 'Keep dry; dust lightly with a soft dry brush.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.23_AM_f6468d08.jpeg',
     galleryImages: [
@@ -248,12 +199,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     galleryVideos: [
       '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.06.27_AM_9fd8ffbf.mp4',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Saffron & Golden Gada', hex: '#F26B29' },
-      { name: 'Deep Vermilion & Gold', hex: '#D9381E' },
-    ],
-    sizes: ['5-Inch Figure', '5-Inch + Car Dashboard Base (+₹60)'],
+    colorways: [{ name: 'Saffron & Golden Gada', hex: '#F26B29' }],
+    sizes: ['5-Inch Figure'],
   },
   {
     id: 'pt-small-sunflower',
@@ -270,18 +217,14 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Petite hand-crocheted golden sunflower stem in sheer white florist wrap with a pink satin ribbon bow.',
     fullDescription:
-      'A cheerful pocket-sized keepsake bloom featuring bright golden-yellow crocheted petals, a textured chocolate-brown center, and a leafy green stem tucked into crisp white florist wrap tied with a pink satin bow. Lovely as a desk pick-me-up, return gift, or bouquet add-on.',
+      'A cheerful pocket-sized keepsake bloom featuring bright golden-yellow crocheted petals, a textured chocolate-brown center, and a leafy green stem tucked into crisp white florist wrap tied with a pink satin bow.',
     careNotes: 'Keep dry; dust petals lightly with a soft dry brush.',
     videoUrl: '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.06.28_AM_63d6102a.mp4',
     galleryVideos: [
       '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.06.28_AM_63d6102a.mp4',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Sunny Yellow & Pink Bow', hex: '#F3B229' },
-      { name: 'Sunny Yellow & Cream Bow', hex: '#EFE7DA' },
-    ],
-    sizes: ['Single Wrapped Stem', 'With Gift Note Card'],
+    colorways: [{ name: 'Sunny Yellow & Pink Bow', hex: '#F3B229' }],
+    sizes: ['Single Wrapped Stem'],
   },
   {
     id: 'pt-tiny-chick-keychain',
@@ -298,19 +241,14 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Tiny golden-yellow crochet chick keychain wearing a cozy sage-green crocheted headscarf.',
     fullDescription:
-      'A pocket-sized handmade amigurumi chick charm in sunny marigold yarn, tucked into a tiny sage-green babushka headscarf and finished with a sturdy silver keyring clasp. Perfect for backpacks, totes, keys, or budget-friendly return gifts.',
+      'A pocket-sized handmade amigurumi chick charm in sunny marigold yarn, tucked into a tiny sage-green babushka headscarf and finished with a sturdy silver keyring clasp.',
     careNotes: 'Spot clean gently with mild soap and air dry.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.06.28_AM_c05918e8.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.06.28_AM_c05918e8.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Marigold & Sage Hood', hex: '#7FA06B' },
-      { name: 'Marigold & Pastel Pink Hood', hex: '#FAD6DE' },
-      { name: 'Marigold & Sky Blue Hood', hex: '#A5C9EA' },
-    ],
-    sizes: ['Keychain Clasp', 'Bag Charm Lobster Hook'],
+    colorways: [{ name: 'Marigold & Sage Hood', hex: '#7FA06B' }],
+    sizes: ['Keychain Clasp'],
   },
   {
     id: 'pt-strawberries-cigs-keychain',
@@ -333,12 +271,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.06.46_AM_e1b23df4.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Crimson Berry & Pink Blossom', hex: '#D92B3A' },
-      { name: 'Pastel Pink Berry & White Flower', hex: '#F497B6' },
-    ],
-    sizes: ['Keychain Clasp', 'Bag Charm Lobster Hook'],
+    colorways: [{ name: 'Crimson Berry & Pink Blossom', hex: '#D92B3A' }],
+    sizes: ['Keychain Clasp'],
   },
   {
     id: 'pt-crochet-bow-keychain',
@@ -374,7 +308,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       { name: 'Baby Sky Blue', hex: '#A5C9EA' },
       { name: 'Custom Color Shade', hex: '#C4364E' },
     ],
-    sizes: ['Keychain Clasp', 'Bag Charm Lobster Hook'],
+    sizes: ['Keychain Clasp'],
   },
   {
     id: 'pt-mini-spiderman-plush',
@@ -391,20 +325,15 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Palm-sized red-and-blue crochet Spiderman toy with stitched eyes and spider emblem on the chest.',
     fullDescription:
-      'A pocket-sized handmade Spiderman amigurumi crocheted in classic crimson and cobalt cotton yarn, complete with stitched mask eyes and a hand-embroidered spider crest. Great for desk display, gifting, or clipping onto a backpack.',
+      'A pocket-sized handmade Spiderman amigurumi crocheted in classic crimson and cobalt cotton yarn, complete with stitched mask eyes and a hand-embroidered spider crest.',
     careNotes: 'Spot clean gently with mild soap and cool water; air dry.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.27_AM_56e724b3.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.27_AM_56e724b3.jpeg',
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.11.57_AM_b757e3d6.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Classic Red & Blue', hex: '#D92B3A' },
-      { name: 'Black & Red (Miles)', hex: '#1F1E24' },
-      { name: 'Pastel Pink (Spider-Gwen)', hex: '#F497B6' },
-    ],
-    sizes: ['Palm-Size Plush (~4.5 in)', 'Plush + Keychain Clasp (+₹60)'],
+    colorways: [{ name: 'Classic Red & Blue', hex: '#D92B3A' }],
+    sizes: ['Palm-Size Plush (~4.5 in)'],
   },
   {
     id: 'pt-mr-bean-teddy',
@@ -421,18 +350,14 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Nostalgic brown crochet teddy bear inspired by Mr. Bean’s Teddy with stitched eyes, snout detail, and tan paws.',
     fullDescription:
-      'A charming pocket-sized brown crochet bear inspired by Mr. Bean’s beloved Teddy—crafted with stitched dark eyes, signature white muzzle detail, rounded bear ears, and warm tan paw tips. Tucks right into a denim pocket or makes an unforgettable nostalgic gift.',
+      'A charming pocket-sized brown crochet bear inspired by Mr. Bean’s beloved Teddy—crafted with stitched dark eyes, signature white muzzle detail, rounded bear ears, and warm tan paw tips.',
     careNotes: 'Spot clean gently with mild soap and cool water; air dry.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.12_AM_1748c802.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.12_AM_1748c802.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Classic Cocoa & Tan Paws', hex: '#6B4226' },
-      { name: 'Warm Honey Brown', hex: '#9C6B3B' },
-    ],
-    sizes: ['Pocket Plush (~4.5 in)', 'Plush + Keychain Clasp (+₹60)'],
+    colorways: [{ name: 'Classic Cocoa & Tan Paws', hex: '#6B4226' }],
+    sizes: ['Pocket Plush (~4.5 in)'],
   },
   {
     id: 'pt-vir18-keychain',
@@ -449,7 +374,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Handmade red-and-black VIR 18 crochet cricket jersey paired with a mini yellow bat and stitched ball charm.',
     fullDescription:
-      'Show your cricket pride with this handmade red-and-black jersey keychain embroidered with "VIR 18" on the back, complete with a mini golden crochet cricket bat and white-and-red stitched ball on a sturdy silver keyring. Can also be customized with your favorite jersey number or team colors.',
+      'Show your cricket pride with this handmade red-and-black jersey keychain embroidered with "VIR 18" on the back, complete with a mini golden crochet cricket bat and white-and-red stitched ball on a sturdy silver keyring.',
     careNotes: 'Spot clean gently with mild soap and air dry.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.17_AM_7d4014e2.jpeg',
     galleryImages: [
@@ -460,13 +385,8 @@ export const CATALOG_PRODUCTS: Product[] = [
       '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.12.11_AM_8ede2479.mp4',
       '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.12.16_AM_d7aaf833.mp4',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Red & Black (VIR 18)', hex: '#D92B3A' },
-      { name: 'Team India Blue', hex: '#2B6CB0' },
-      { name: 'Custom Jersey & Number', hex: '#F3B229' },
-    ],
-    sizes: ['Keychain Clasp', 'Bag Charm Lobster Hook'],
+    colorways: [{ name: 'Red & Black (VIR 18)', hex: '#D92B3A' }],
+    sizes: ['Keychain Clasp'],
   },
   {
     id: 'pt-mushroom-bunny-keychain',
@@ -479,23 +399,18 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 4,
     rating: 5.0,
     reviewCount: 48,
-    tag: 'Custom Name · ₹500',
+    tag: 'Keychain Toy · ₹500',
     shortDescription:
-      'Handmade white crochet rabbit keychain toy with red mushroom cap, overalls, blush cheeks, and beaded name necklace.',
+      'Handmade white crochet rabbit keychain toy with red mushroom cap, overalls, blush cheeks, and beaded charm.',
     fullDescription:
-      'A whimsical pocket-sized bunny bag charm dressed in crimson crochet overalls and a ruffled polka-dot mushroom hat, complete with rosy cheeks and a customizable beaded name necklace on a sturdy silver keyring.',
+      'A whimsical pocket-sized bunny keychain toy dressed in crimson crochet overalls and a ruffled polka-dot mushroom hat, complete with rosy cheeks and a beaded necklace charm on a sturdy silver keyring.',
     careNotes: 'Spot clean gently with mild soap and cool water; air dry.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.28_AM_0d847c98.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.28_AM_0d847c98.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Crimson Mushroom & Overalls', hex: '#C4364E' },
-      { name: 'Pastel Blush Mushroom', hex: '#FAD6DE' },
-      { name: 'Sky Blue Overalls', hex: '#A5C9EA' },
-    ],
-    sizes: ['Keychain Toy (~4.5 in)', 'With Custom Name Beads'],
+    colorways: [{ name: 'Crimson Mushroom & Overalls', hex: '#C4364E' }],
+    sizes: ['Keychain Toy (~4.5 in)'],
   },
   {
     id: 'pt-lilac-halter-top',
@@ -504,29 +419,23 @@ export const CATALOG_PRODUCTS: Product[] = [
     price: 1200,
     material: 'Organic Cotton',
     stitchStyle: 'Lace Mesh & Scalloped Hem',
-    dimensions: 'Made-to-measure · Adjustable halter & back tie',
+    dimensions: 'Adjustable halter & back tie',
     leadTimeDays: 6,
     rating: 5.0,
     reviewCount: 38,
     tag: 'Handmade Top · ₹1,200',
     shortDescription:
-      'Pastel lilac crochet halter crop top with openwork lace midriff and scalloped hem—made to your size.',
+      'Pastel lilac crochet halter crop top with openwork lace midriff and scalloped hem.',
     fullDescription:
-      'Hand-crocheted in breathable soft-spun organic cotton yarn featuring a sculpted V-neck halter bodice, airy geometric lace midriff band, and delicate scalloped picot hem. Adjustable neck and back ties give a flattering custom fit across sizes XS to XL.',
+      'Hand-crocheted in breathable soft-spun organic cotton yarn featuring a sculpted V-neck halter bodice, airy geometric lace midriff band, and delicate scalloped picot hem with adjustable neck and back ties.',
     careNotes: 'Hand wash cool with mild detergent; squeeze gently in a towel and dry flat.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.27_AM_51d775ef.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.27_AM_51d775ef.jpeg',
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.13_AM_8612cdd7.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Soft Lavender Lilac', hex: '#C6B0D9' },
-      { name: 'Pastel Blush Pink', hex: '#FAD6DE' },
-      { name: 'Alabaster Cream', hex: '#EFE7DA' },
-      { name: 'Sage Mist', hex: '#B4C4B2' },
-    ],
-    sizes: ['XS / S (Adjustable Tie)', 'M (Adjustable Tie)', 'L / XL (Adjustable Tie)', 'Custom Measurements'],
+    colorways: [{ name: 'Soft Lavender Lilac', hex: '#C6B0D9' }],
+    sizes: ['XS / S (Adjustable Tie)', 'M (Adjustable Tie)', 'L / XL (Adjustable Tie)'],
   },
   {
     id: 'pt-pet-dog-replica',
@@ -551,12 +460,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     ],
     supportsPhotoCustomization: true,
     requiresPhotoUpload: true,
-    colorways: [
-      { name: 'Matched From Dog Photo', hex: '#E39B2D' },
-      { name: 'Golden Pup + Navy Collar', hex: '#283A4E' },
-      { name: 'Pastel Blush Collar', hex: '#FAD6DE' },
-    ],
-    sizes: ['Desk Pup Replica', 'Pup + Keychain Clasp (+₹60)'],
+    colorways: [{ name: 'Matched From Dog Photo', hex: '#E39B2D' }],
+    sizes: ['Desk Pup Replica'],
   },
   {
     id: 'pt-no-face-plush',
@@ -565,7 +470,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     price: 150,
     material: 'Organic Cotton',
     stitchStyle: 'Mini Amigurumi & Mask',
-    dimensions: 'Approx. 3.5 inches tall · Desk or bag companion',
+    dimensions: 'Approx. 3.5 inches tall · Desk companion',
     leadTimeDays: 2,
     rating: 5.0,
     reviewCount: 43,
@@ -573,19 +478,15 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Cute palm-sized No-Face (Kaonashi) crochet figure with black cloak and embroidered purple-and-white mask.',
     fullDescription:
-      'A charming miniature No-Face crochet keepsake crafted in soft black cotton yarn with a detailed white crocheted mask, purple facial markings, and gentle embroidered expression. Lovely on your desk or clipped onto a bag.',
+      'A charming miniature No-Face crochet keepsake crafted in soft black cotton yarn with a detailed white crocheted mask, purple facial markings, and gentle embroidered expression.',
     careNotes: 'Spot clean gently with mild soap and cool water; air dry.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.14_AM_edcd20cf.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.14_AM_edcd20cf.jpeg',
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.15_AM_349115eb.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Classic Black & Violet Mask', hex: '#4B306A' },
-      { name: 'Black & Pastel Blush Mask', hex: '#FAD6DE' },
-    ],
-    sizes: ['Desk Figure (~3.5 in)', 'With Keychain Clasp (+₹60)'],
+    colorways: [{ name: 'Classic Black & Violet Mask', hex: '#4B306A' }],
+    sizes: ['Desk Figure (~3.5 in)'],
   },
   {
     id: 'pt-couple-star-moon-keychain',
@@ -602,7 +503,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Matching pastel sky-blue crescent moon and golden star crochet keychain pair (₹300 for the set).',
     fullDescription:
-      'A sweet couple or best-friend keychain duo—one sky-blue crescent moon and one sunny yellow star with cheerful stitched eyes that nestle together perfectly. Includes two silver keyrings and can be customized in your favorite pastel pairing.',
+      'A sweet couple or best-friend keychain duo—one sky-blue crescent moon and one sunny yellow star with cheerful stitched eyes that nestle together perfectly, complete with two silver keyrings.',
     careNotes: 'Spot clean gently with mild soap and air dry flat.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.18_AM__1__1adb53fa.jpeg',
     galleryImages: [
@@ -613,13 +514,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     galleryVideos: [
       '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.12.18_AM_a1bc4e0f.mp4',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Sky Blue Moon & Gold Star', hex: '#90C3E6' },
-      { name: 'Pastel Blush & Buttercream', hex: '#FAD6DE' },
-      { name: 'Lilac Moon & Mint Star', hex: '#D8C7EB' },
-    ],
-    sizes: ['Matching Pair (2 Keychains)', 'Matching Pair + Gift Box'],
+    colorways: [{ name: 'Sky Blue Moon & Gold Star', hex: '#90C3E6' }],
+    sizes: ['Matching Pair (2 Keychains)'],
   },
   {
     id: 'pt-sunflower-bouquet',
@@ -636,7 +532,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       '2-sunflower wrapped crochet bouquet (₹400 base · ₹200 per flower); add extra blooms on request.',
     fullDescription:
-      'Two sunny golden-yellow crochet sunflowers arranged in black-and-gold florist wrap with vintage newsprint inner paper and a golden satin ribbon bow. Priced at ₹200 per flower (₹400 for 2 flowers)—select more stems below or request custom flower counts & wrap shades.',
+      'Two sunny golden-yellow crochet sunflowers arranged in black-and-gold florist wrap with vintage newsprint inner paper and a golden satin ribbon bow. Priced at ₹200 per flower (₹400 for 2 flowers)—select extra stems below or request even more flowers with additional charges.',
     careNotes: 'Keep dry; dust petals gently with a soft dry brush.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.22_AM_22e0b5eb.jpeg',
     galleryImages: [
@@ -644,11 +540,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.19_AM_17bd4f7a.jpeg',
     ],
     supportsColorNote: true,
-    colorways: [
-      { name: 'Black & Gold Wrap + Yellow Bow', hex: '#F3B229' },
-      { name: 'Pastel Blush Wrap + Cream Bow', hex: '#FAD6DE' },
-      { name: 'Kraft Paper + Sage Ribbon', hex: '#A8BCA9' },
-    ],
+    colorways: [{ name: 'Black & Gold Wrap + Yellow Bow', hex: '#F3B229' }],
     sizes: [
       '2 Sunflowers (Base ₹400)',
       '3 Sunflowers (+₹200)',
@@ -679,13 +571,8 @@ export const CATALOG_PRODUCTS: Product[] = [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.20_AM_4ecd6bd4.jpeg',
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.28_AM_d90ab77e.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Lavender & Emerald Bow', hex: '#B495D3' },
-      { name: 'Pastel Blush Orchid', hex: '#FAD6DE' },
-      { name: 'Ivory White Orchid', hex: '#EFE7DA' },
-    ],
-    sizes: ['Wrapped Orchid Stem', 'Stem + Handwritten Note Card'],
+    colorways: [{ name: 'Lavender & Emerald Bow', hex: '#B495D3' }],
+    sizes: ['Wrapped Orchid Stem'],
   },
   {
     id: 'pt-spiderman-keychain',
@@ -708,13 +595,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     galleryVideos: [
       '/assets/aistudio/WhatsApp_Video_2026-11-29_at_12.12.26_AM_194660f1.mp4',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Classic Crimson & Blue', hex: '#D92B3A' },
-      { name: 'Black & Red (Miles)', hex: '#1F1E24' },
-      { name: 'Pastel Pink (Spider-Gwen)', hex: '#F497B6' },
-    ],
-    sizes: ['Keychain Clasp', 'Bag Charm Lobster Hook'],
+    colorways: [{ name: 'Classic Crimson & Blue', hex: '#D92B3A' }],
+    sizes: ['Keychain Clasp'],
   },
   {
     id: 'pt-single-crochet-rose',
@@ -731,19 +613,14 @@ export const CATALOG_PRODUCTS: Product[] = [
     shortDescription:
       'Single wrapped crimson crochet rose stem (₹150) finished in vintage newsprint paper with a sky-blue satin bow.',
     fullDescription:
-      'A classic everlasting single crochet rose in deep crimson yarn with green calyx sepals and leaf on a wrapped stem, tucked into vintage newsprint florist paper and tied with a soft baby-blue satin ribbon bow. Available in custom rose and ribbon colors.',
+      'A classic everlasting single crochet rose in deep crimson yarn with green calyx sepals and leaf on a wrapped stem, tucked into vintage newsprint florist paper and tied with a soft baby-blue satin ribbon bow.',
     careNotes: 'Keep dry; dust petals gently with a soft dry brush.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.28_AM_14e43f64.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.28_AM_14e43f64.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Crimson Rose & Sky Blue Bow', hex: '#9E1B2B' },
-      { name: 'Pastel Blush Rose & Cream Bow', hex: '#FAD6DE' },
-      { name: 'Ivory White Rose & Pink Bow', hex: '#EFE7DA' },
-    ],
-    sizes: ['Single Wrapped Stem', 'With Gift Note Card'],
+    colorways: [{ name: 'Crimson Rose & Sky Blue Bow', hex: '#9E1B2B' }],
+    sizes: ['Single Wrapped Stem'],
   },
   {
     id: 'pt-blush-tulip-daisy-bouquet',
@@ -766,198 +643,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.29_AM_28b75b5a.jpeg',
     ],
-    supportsColorNote: true,
-    colorways: [
-      { name: 'Raspberry, Peach & Daisy White', hex: '#E11D5B' },
-      { name: 'Pastel Lilac, Blush & Cream', hex: '#FAD6DE' },
-      { name: 'Sunny Yellow, Peach & White', hex: '#F3B229' },
-    ],
-    sizes: ['8-Stem Mixed Bouquet', 'Bouquet + Handwritten Note Card'],
-  },
-  {
-    id: 'pt-rosebud-tote',
-    name: 'Rosebud Granny-Square Tote',
-    category: 'Accessories',
-    price: 1250,
-    material: 'Organic Cotton',
-    stitchStyle: 'Floral Granny Square',
-    dimensions: '34 cm × 36 cm · 26 cm strap drop',
-    leadTimeDays: 5,
-    rating: 4.9,
-    reviewCount: 42,
-    tag: 'Signature Piece',
-    shortDescription: 'Nine hand-joined floral squares in combed blush and oat cotton with braided straps.',
-    fullDescription:
-      'Crocheted slowly with 100% combed organic cotton yarn for structure that holds its shape through market mornings and studio days. Each floral granny square is blocked individually and joined with a seamless flat braid.',
-    careNotes: 'Hand wash cool with mild wool wash; reshape and dry flat on a linen towel.',
-    imageUrl: '/src/assets/images/product_rosebud_tote_1795888905624.jpg',
-    colorways: [
-      { name: 'Dusty Rose & Oat', hex: '#D397A3' },
-      { name: 'Blush & Sage', hex: '#C6D1C3' },
-      { name: 'Ivory Cream', hex: '#EFE7DA' },
-    ],
-    sizes: ['Standard Tote', 'Oversized Weekender (+₹250)'],
-  },
-  {
-    id: 'pt-meadow-throw',
-    name: 'Meadow Puff-Stitch Throw',
-    category: 'Home Decor',
-    price: 2850,
-    material: 'Merino Wool',
-    stitchStyle: 'Raised Puff Flower',
-    dimensions: '130 cm × 165 cm',
-    leadTimeDays: 12,
-    rating: 5.0,
-    reviewCount: 29,
-    tag: 'Heirloom Run',
-    shortDescription: 'Weighty cloud-soft merino blanket featuring sculptural floral puff medallions and tassels.',
-    fullDescription:
-      'Designed to drape effortlessly across reading chairs and linen bedding. Spun from non-mulesed extra-fine merino wool, each square features raised six-petal puff flowers framed in warm cream borders.',
-    careNotes: 'Spot clean or cold delicate soak; never wring; dry flat away from direct heat.',
-    imageUrl: '/src/assets/images/product_meadow_throw_1795888906356.jpg',
-    colorways: [
-      { name: 'Petal Pink & Cream', hex: '#E3B4BD' },
-      { name: 'Chamomile & Oat', hex: '#E9DFC8' },
-      { name: 'Muted Mauve', hex: '#B98C9B' },
-    ],
-    sizes: ['Throw (130×165 cm)', 'Sofa Bed (150×200 cm)'],
-  },
-  {
-    id: 'pt-daisy-hair-set',
-    name: 'Daisy Meadow Hair Set',
-    category: 'Accessories',
-    price: 450,
-    material: 'Organic Cotton',
-    stitchStyle: 'Ruffled Shell & Micro-Daisy',
-    dimensions: '3 scrunchies + 2 botanical clips',
-    leadTimeDays: 3,
-    rating: 4.8,
-    reviewCount: 64,
-    tag: 'Gift Favorite',
-    shortDescription: 'Trio of gentle ruffled yarn scrunchies paired with two hand-stitched daisy hair clips.',
-    fullDescription:
-      'Soft enough to prevent creasing while holding thick or fine hair securely. Includes blush pink, oat cream, and muted sage scrunchies plus two brass-backed alligator clips topped with six-petal daisies.',
-    careNotes: 'Spot clean scrunchies gently in cool water; keep brass clips dry.',
-    imageUrl: '/src/assets/images/product_daisy_scrunchies_1795888905862.jpg',
-    colorways: [
-      { name: 'Pastel Meadow Trio', hex: '#E7B9C2' },
-      { name: 'All-Blush Edition', hex: '#D89AA8' },
-    ],
-    sizes: ['5-Piece Gift Box'],
-  },
-  {
-    id: 'pt-peony-cushion',
-    name: 'Peony Scalloped Cushion',
-    category: 'Home Decor',
-    price: 980,
-    material: 'Merino Wool',
-    stitchStyle: 'Radial Bobble & Picot Scallop',
-    dimensions: '42 cm diameter (insert included)',
-    leadTimeDays: 6,
-    rating: 4.9,
-    reviewCount: 37,
-    shortDescription: 'Round botanical cushion with concentric bobble rings and delicate scalloped lace edging.',
-    fullDescription:
-      'A tactile centerpiece for window benches and guest beds. Knitted with a hidden mother-of-pearl button closure on the reverse and finished with an airy scalloped border.',
-    careNotes: 'Unbutton cover before hand washing cold; air dry flat.',
-    imageUrl: '/src/assets/images/product_peony_cushion_1795888906725.jpg',
-    colorways: [
-      { name: 'Peony & Ivory', hex: '#D99BA7' },
-      { name: 'Soft Buttercream', hex: '#F0E4CC' },
-      { name: 'Sage & Cream', hex: '#A8BCA9' },
-    ],
-    sizes: ['42 cm Round', '50 cm Floor Cushion'],
-  },
-  {
-    id: 'pt-cloud-coasters',
-    name: 'Blossom Petal Coasters (Set of 4)',
-    category: 'Home Decor',
-    price: 490,
-    material: 'Organic Cotton',
-    stitchStyle: 'Eight-Petal Treble Scallop',
-    dimensions: '11 cm diameter each',
-    leadTimeDays: 2,
-    rating: 4.9,
-    reviewCount: 51,
-    tag: 'Ready to Ship',
-    shortDescription: 'Absorbent double-thick cotton flower coasters in alternating blush pink and alabaster.',
-    fullDescription:
-      'Crafted from tightly mercerized cotton to cushion stoneware mugs and protect oak tables from condensation rings. Arrives tied with unbleached linen twine.',
-    careNotes: 'Machine wash gentle in a mesh laundry bag; press flat while damp.',
-    imageUrl: '/src/assets/images/product_cloud_coasters_1795888906758.jpg',
-    colorways: [
-      { name: 'Blush & Alabaster', hex: '#E8C2CA' },
-      { name: 'Rosewater Ombré', hex: '#CF8A98' },
-    ],
-    sizes: ['Set of 4', 'Host Set of 8'],
-  },
-  {
-    id: 'pt-petal-scarf',
-    name: 'Petal Ribbed Neck Scarf',
-    category: 'Accessories',
-    price: 750,
-    material: 'Velvet Chenille',
-    stitchStyle: 'Half-Double Rib & Rosette Tie',
-    dimensions: '175 cm × 20 cm',
-    leadTimeDays: 4,
-    rating: 4.8,
-    reviewCount: 23,
-    shortDescription: 'Featherlight chenille wrap finished with detachable crocheted rosebud tassels.',
-    fullDescription:
-      'Designed for crisp autumn walks and airy layering. Plump velvet-spun yarn gives marshmallow softness without bulk, finished with tonal scalloped tips.',
-    careNotes: 'Cool hand soak only; press water out in towel and dry flat.',
-    illustrationVariant: 'scarf',
-    colorways: [
-      { name: 'Ballet Slipper', hex: '#ECC9D0' },
-      { name: 'Warm Oat', hex: '#EAE0D2' },
-      { name: 'Dusty Lavender', hex: '#C7B8CC' },
-    ],
-    sizes: ['Classic Length (175 cm)', 'Wrap Shawl (210 cm)'],
-  },
-  {
-    id: 'pt-camellia-pouch',
-    name: 'Camellia Mesh Market Pouch',
-    category: 'Accessories',
-    price: 680,
-    material: 'Organic Cotton',
-    stitchStyle: 'Open Diamond Mesh & Solid Base',
-    dimensions: '26 cm × 28 cm',
-    leadTimeDays: 4,
-    rating: 4.7,
-    reviewCount: 19,
-    shortDescription: 'Expandable net market bag with reinforced cotton base and stitched camellia charm.',
-    fullDescription:
-      'Packs flat into your handbag yet expands generously for fresh florals, paperbacks, and farmer-market produce. Anchored by a solid double-crochet base so small items stay tucked inside.',
-    careNotes: 'Cold gentle wash; hang by the top ring to air dry.',
-    illustrationVariant: 'pouch',
-    colorways: [
-      { name: 'Cream & Rose Charm', hex: '#EFE5DA' },
-      { name: 'Sage Leaf', hex: '#B4C4B2' },
-    ],
-    sizes: ['Everyday Market'],
-  },
-  {
-    id: 'pt-blossom-runner',
-    name: 'Woven Blossom Table Runner',
-    category: 'Home Decor',
-    price: 1350,
-    material: 'Linen-Cotton Blend',
-    stitchStyle: 'Filet Lace & Botanical Border',
-    dimensions: '35 cm × 180 cm',
-    leadTimeDays: 8,
-    rating: 4.9,
-    reviewCount: 16,
-    tag: 'Artisan Loom',
-    shortDescription: 'Airy linen-cotton dining runner patterned with geometric filet lace and tulip edges.',
-    fullDescription:
-      'Brings quiet cottage warmth to wooden dining tables without hiding the natural grain. Woven in breathable unbleached linen-cotton yarn that softens gracefully with every wash.',
-    careNotes: 'Hand wash cool and steam lightly through a cotton press cloth.',
-    illustrationVariant: 'runner',
-    colorways: [
-      { name: 'Alabaster & Blush Edge', hex: '#EFE8E1' },
-      { name: 'Pure Oat Linen', hex: '#E4DACB' },
-    ],
-    sizes: ['180 cm (6-Seater)', '240 cm (8-Seater)'],
+    colorways: [{ name: 'Raspberry, Peach & Daisy White', hex: '#E11D5B' }],
+    sizes: ['8-Stem Mixed Bouquet'],
   },
 ];
 
@@ -980,42 +667,42 @@ export const INITIAL_REVIEWS: Review[] = [
     id: 'rev-1',
     author: 'Ananya Sharma',
     location: 'Bengaluru',
-    productId: 'pt-rosebud-tote',
-    productName: 'Rosebud Granny-Square Tote',
-    category: 'Accessories',
+    productId: 'pt-lilac-halter-top',
+    productName: 'Lilac Lace Crochet Halter Top',
+    category: 'Apparel',
     rating: 5,
-    date: 'November 12, 2026',
-    title: 'Zero stretching even with my 13-inch laptop',
+    date: 'November 18, 2026',
+    title: 'Softest lilac cotton and flattering lace fit',
     comment:
-      'The combed cotton tension on this tote is remarkable. I asked for muted sage leaves inside the blush petals, and the joinery looks completely seamless.',
+      'The scalloped hem and geometric midriff lace look so delicate in person, and the adjustable halter ties fit comfortably all day.',
     verified: true,
   },
   {
     id: 'rev-2',
     author: 'Clara Bennett',
     location: 'Mumbai',
-    productId: 'pt-meadow-throw',
-    productName: 'Meadow Puff-Stitch Throw',
+    productId: 'pt-six-rose-bouquet',
+    productName: '6-Rose Crochet Bouquet',
     category: 'Home Decor',
     rating: 5,
-    date: 'November 4, 2026',
-    title: 'Heirloom weight and the softest pastel palette',
+    date: 'November 10, 2026',
+    title: 'Asked for custom blush & cream roses and loved it',
     comment:
-      'Every guest asks where I found this blanket. The raised puff flowers give it real sculptural texture without feeling scratchy.',
+      'The petal tension is crisp and sturdy, and the boutique paper wrapping made it feel like a real florist bouquet that lasts forever.',
     verified: true,
   },
   {
     id: 'rev-3',
     author: 'Meera Nair',
     location: 'Pune',
-    productId: 'pt-cloud-coasters',
-    productName: 'Blossom Petal Coasters (Set of 4)',
-    category: 'Home Decor',
+    productId: 'pt-couple-star-moon-keychain',
+    productName: 'Couple Star & Moon Keychain Set',
+    category: 'Accessories',
     rating: 5,
     date: 'October 28, 2026',
-    title: 'Thoughtful linen-twine wrapping and crisp petals',
+    title: 'Cutest matching star and moon duo for our bags',
     comment:
-      'Ordered two sets as housewarming gifts. They sit completely flat under ceramic mugs and arrived smelling faintly of dried lavender.',
+      'Got the sky-blue moon and golden star set for my best friend and me. The stitching is super neat and the keyrings feel sturdy.',
     verified: true,
   },
 ];

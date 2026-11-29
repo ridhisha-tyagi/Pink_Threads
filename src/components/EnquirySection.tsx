@@ -5,7 +5,7 @@ import { BotanicalSprig } from './FloralAccents';
 export function EnquirySection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [enquiryType, setEnquiryType] = useState('Custom Sizing & Yarn Request');
+  const [enquiryType, setEnquiryType] = useState('Extra Flowers & Custom Bouquet Colors');
   const [preferredContact, setPreferredContact] = useState('Email');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -56,11 +56,11 @@ export function EnquirySection() {
               <span>Studio Enquiries</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#C4364E] text-balance">
-              Questions About Yarn Allergies, Bridal Favors, or Sizing?
+              Planning a Gift Bouquet, Photo Replica, or Bulk Return Gifts?
             </h2>
             <p className="text-sm sm:text-base text-[#5C444B] leading-relaxed">
-              Every piece at Pink Threads is crocheted by hand in small batches. Send us a note
-              for yarn swatch samples, nursery-safe cotton recommendations, or bulk event keepsakes.
+              Every piece at Pink Threads is crocheted by hand. Send us a note for extra blooms on
+              a bouquet, custom color requests, bulk party keychains, or replica photo questions.
             </p>
 
             <div className="pt-4 border-t border-[#E6D4DA] space-y-2.5 text-sm text-[#4B2E36]">
@@ -73,8 +73,8 @@ export function EnquirySection() {
                 24 hours
               </p>
               <p>
-                <strong className="font-medium text-[#2E1F24]">Gift Wrapping:</strong>{' '}
-                Complimentary unbleached linen ribbon & pressed flower card
+                <strong className="font-medium text-[#2E1F24]">Florist Wrapping:</strong> Kraft &
+                newsprint gift wrap finished with satin ribbon bows
               </p>
             </div>
           </div>
@@ -142,10 +142,10 @@ export function EnquirySection() {
                       onChange={(e) => setEnquiryType(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0DFE3] bg-white text-sm focus:outline-none focus:border-[#C4364E]"
                     >
-                      <option>Custom Sizing & Yarn Request</option>
-                      <option>Bridal & Event Favors (Bulk)</option>
-                      <option>Existing Order Update</option>
-                      <option>Wholesale & Boutique Stockists</option>
+                      <option>Extra Flowers & Custom Bouquet Colors</option>
+                      <option>Custom Photo Replica Question</option>
+                      <option>Bulk Keychains & Party Favors</option>
+                      <option>Apparel Sizing & Order Update</option>
                     </select>
                   </div>
                   <div>
@@ -175,7 +175,7 @@ export function EnquirySection() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share your desired pastel shades, event date, or questions about fiber care..."
+                    placeholder="Share your flower count, bouquet colors, keychain quantity, or gifting date..."
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0DFE3] bg-white text-sm focus:outline-none focus:border-[#C4364E]"
                   />
                 </div>

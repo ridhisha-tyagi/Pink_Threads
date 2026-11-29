@@ -27,7 +27,7 @@ import {
 } from './components/FloralAccents';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
-import { CustomStudioSection } from './components/CustomStudioSection';
+import { StudioHighlightsSection } from './components/StudioHighlightsSection';
 import { ReviewsSection } from './components/ReviewsSection';
 import { EnquirySection } from './components/EnquirySection';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -55,7 +55,7 @@ export default function App() {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([
     'pt-custom-replica-doll',
-    'pt-rosebud-tote',
+    'pt-lilac-halter-top',
   ]);
 
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -155,7 +155,6 @@ export default function App() {
         ...prev,
         {
           cartKey,
-          isCustom: false,
           productId: product.id,
           title: product.name,
           category: product.category,
@@ -173,11 +172,6 @@ export default function App() {
       ];
     });
     showToast(`Added ${product.name} to your bag`);
-  };
-
-  const handleAddCustomToCart = (customItem: CartItem) => {
-    setCart((prev) => [...prev, customItem]);
-    showToast(`Added custom commission (${customItem.title}) to bag`);
   };
 
   const handleUpdateQty = (cartKey: string, delta: number) => {
@@ -245,10 +239,10 @@ export default function App() {
                 Collection
               </a>
               <a
-                href="#custom-studio"
+                href="#made-to-order"
                 className="hover:text-[#C4364E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Custom Studio
+                Made to Order
               </a>
               <a
                 href="#reviews"
@@ -305,10 +299,10 @@ export default function App() {
             </div>
           )}
 
-          {/* Section 1: Soft Pastel Blush Hero Banner */}
+          {/* Section 1: Soft Pastel Blush Hero Banner Tailored to Real Products */}
           <section className="px-5 sm:px-9 pt-6 sm:pt-8 pb-6">
-            <div className="bg-[#FAD6DE] rounded-2xl p-8 sm:p-11 flex flex-col md:flex-row md:items-center justify-between gap-8 relative overflow-hidden">
-              <div className="max-w-xl">
+            <div className="bg-[#FAD6DE] rounded-2xl p-7 sm:p-11 grid grid-cols-1 md:grid-cols-12 items-center gap-8 relative overflow-hidden">
+              <div className="md:col-span-7">
                 <div className="flex items-center gap-2.5">
                   <p className="text-xs uppercase tracking-[0.14em] text-[#7D3545] font-medium">
                     Handmade Crochet Studio
@@ -316,12 +310,12 @@ export default function App() {
                   <FourPointBloom className="w-4 h-4 text-[#C4364E] shrink-0" />
                 </div>
 
-                <h1 className="font-display text-4xl sm:text-[52px] font-semibold text-[#C4364E] leading-[1.04] tracking-tight mt-3 [text-wrap:balance]">
-                  Softly Knotted Living
+                <h1 className="font-display text-4xl sm:text-[50px] font-semibold text-[#C4364E] leading-[1.04] tracking-tight mt-3 [text-wrap:balance]">
+                  Everlasting Blooms & Pocket Plushies
                 </h1>
-                <p className="text-sm sm:text-base text-[#4B2E36] leading-relaxed mt-4 max-w-md">
-                  Curated floral crochet accessories and cozy pastel home decor—handcrafted in
-                  organic cotton & merino.
+                <p className="text-sm sm:text-base text-[#4B2E36] leading-relaxed mt-4 max-w-lg">
+                  Hand-crocheted flower bouquets, custom person & pet dog replicas made from your
+                  photos, cute character keychains, and summer halter tops—stitched slowly to keep.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -330,42 +324,55 @@ export default function App() {
                     onClick={() => scrollToSection('collection')}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
                   >
-                    Explore Collection
+                    Shop the Collection
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => scrollToSection('custom-studio')}
+                    onClick={() => scrollToSection('made-to-order')}
                     className="text-sm font-medium text-[#7D3545] hover:text-[#C4364E] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
                   >
-                    Custom Studio & AI Scan
+                    Photo Replicas & Custom Blooms
                   </button>
                 </div>
               </div>
 
-              {/* Subtle pastel botanical & geometric motif on right */}
-              <div className="hidden md:flex flex-col items-end justify-between gap-6 shrink-0" aria-hidden="true">
-                <FourPointBloom className="w-7 h-7 text-[#C4364E]" />
-                <BotanicalSprig className="w-20 h-20 text-[#C4364E]/80" />
-                <div className="grid grid-cols-3 gap-1.5">
-                  {Array.from({ length: 9 }).map((_, idx) => (
-                    <span
-                      key={idx}
-                      className="w-1.5 h-1.5 rounded-full bg-[#C4364E]/55"
+              {/* Signature real-product visual collage on right */}
+              <div className="hidden md:grid md:col-span-5 grid-cols-2 gap-3 shrink-0">
+                <div className="aspect-[4/5] rounded-2xl overflow-hidden border-2 border-white/80 shadow-sm bg-[#FDF8F2]">
+                  <img
+                    src="/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.29_AM_28b75b5a.jpeg"
+                    alt="Handcrafted mixed crochet flower bouquet"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="grid grid-rows-2 gap-3">
+                  <div className="rounded-2xl overflow-hidden border-2 border-white/80 shadow-sm bg-[#FDF8F2]">
+                    <img
+                      src="/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.26_AM_8645831f.jpeg"
+                      alt="5-inch custom crochet person replica"
+                      className="w-full h-full object-cover"
                     />
-                  ))}
+                  </div>
+                  <div className="rounded-2xl overflow-hidden border-2 border-white/80 shadow-sm bg-[#FDF8F2]">
+                    <img
+                      src="/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.19_AM_91e840db.jpeg"
+                      alt="White heart bunny crochet plush"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Section 2: New Favorites & Searchable Pastel Catalog */}
+          {/* Section 2: Searchable Pastel Catalog */}
           <section id="collection" className="px-5 sm:px-9 py-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div className="flex items-center gap-2.5">
                 <FourPointBloom className="w-5 h-5 text-[#C4364E] shrink-0" />
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#C4364E]">
-                  New Favorites & Full Collection
+                  Handmade Crochet Collection
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-[#6C555D] tabular-nums">
@@ -383,7 +390,7 @@ export default function App() {
                     type="search"
                     value={filters.search}
                     onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))}
-                    placeholder="Search tops, plushies, totes, cotton..."
+                    placeholder="Search bouquets, keychains, replicas, tops..."
                     aria-label="Search crochet products"
                     className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#F0DFE3] bg-white text-sm text-[#2E1F24] placeholder:text-[#9E848C] focus:outline-none focus:border-[#C4364E]"
                   />
@@ -453,9 +460,7 @@ export default function App() {
                   >
                     <option value="All">All Fibers</option>
                     <option value="Organic Cotton">Organic Cotton</option>
-                    <option value="Merino Wool">Merino Wool</option>
                     <option value="Velvet Chenille">Velvet Chenille</option>
-                    <option value="Linen-Cotton Blend">Linen-Cotton Blend</option>
                   </select>
 
                   <span className="font-medium text-[#2E1F24] ml-1">Max Price:</span>
@@ -514,7 +519,7 @@ export default function App() {
                   No handmade pieces match those filters
                 </p>
                 <p className="text-sm text-[#6C555D] mt-2">
-                  Try clearing your filters or commission a custom piece in our atelier below.
+                  Try clearing your filters or send us a note in the enquiry section below.
                 </p>
                 <button
                   type="button"
@@ -631,36 +636,37 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FBE9D7]/60 border border-[#F0DFE3] rounded-2xl p-6 sm:p-8">
               <div className="lg:col-span-5 aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAD6DE]">
                 <ProductVisual
-                  imageUrl={CATALOG_PRODUCTS.find((p) => p.id === 'pt-meadow-throw')?.imageUrl}
-                  alt="Handmade pastel crochet throw blanket draped on linen bench"
+                  imageUrl={CATALOG_PRODUCTS.find((p) => p.id === 'pt-blush-tulip-daisy-bouquet')?.imageUrl}
+                  alt="Handmade mixed crochet flower bouquet with tulip, bellflowers, and daisies"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="lg:col-span-5 space-y-4">
                 <div className="flex items-center gap-2">
                   <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#C4364E] leading-tight">
-                    Crafted for Everyday
+                    Made to Gift & Keep Forever
                   </h2>
                   <FourPointBloom className="w-5 h-5 text-[#C4364E] shrink-0" />
                 </div>
                 <p className="text-sm text-[#4B2E36] leading-relaxed">
-                  Thoughtful floral stitches, soft pastel palettes, and slow handmade durability—for
-                  the sunlit corners you live in, not just look at.
+                  From everlasting rose, sunflower, and orchid bouquets that never wilt to custom
+                  photo replicas, cute bag charms, and handmade lace tops—every piece is crocheted
+                  by hand.
                 </p>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('custom-studio')}
+                  onClick={() => scrollToSection('enquiry')}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C4364E] text-[#C4364E] hover:bg-[#FAD6DE]/50 text-xs font-semibold transition-colors whitespace-nowrap"
                 >
-                  Design Your Custom Piece
+                  Ask About Gifting & Bulk Orders
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
               <div className="lg:col-span-2 hidden lg:flex flex-col items-center justify-center gap-3">
                 <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#CDE4F5] p-2">
                   <ProductVisual
-                    imageUrl={CATALOG_PRODUCTS.find((p) => p.id === 'pt-cloud-coasters')?.imageUrl}
-                    alt="Blossom petal crochet coasters beside ceramic teacup"
+                    imageUrl={CATALOG_PRODUCTS.find((p) => p.id === 'pt-lavender-orchids-bouquet')?.imageUrl}
+                    alt="Everlasting lavender crochet orchids stem wrapped with emerald satin ribbon"
                     className="w-full h-full object-cover rounded-xl"
                   />
                 </div>
@@ -675,10 +681,13 @@ export default function App() {
 
           <FloralSectionDivider />
 
-          {/* Section 3: Custom Order Studio + AI Picture Scanner */}
-          <CustomStudioSection
-            onAddCustomToCart={handleAddCustomToCart}
-            onInspectProduct={(p) => setActiveProduct(p)}
+          {/* Section 3: Signature Studio Specialties (Photo Replicas, Bouquets & Charms) */}
+          <StudioHighlightsSection
+            onInspectProduct={(p) => {
+              setOpenModalWithVideo(false);
+              setActiveProduct(p);
+            }}
+            onSelectCategory={(cat) => setFilters((f) => ({ ...f, category: cat }))}
           />
 
           {/* Section 4: Verified Customer Reviews */}
@@ -699,14 +708,14 @@ export default function App() {
               <span className="font-display text-base font-semibold text-[#2E1F24]">
                 Pink Threads
               </span>
-              <span>· Soft Pastel Handmade Crochet Studio</span>
+              <span>· Handmade Crochet Bouquets, Replicas, Plushies & Keychains</span>
             </div>
             <div className="flex flex-wrap items-center gap-6">
               <a href="#collection" className="hover:text-[#C4364E] transition-colors">
                 Collection
               </a>
-              <a href="#custom-studio" className="hover:text-[#C4364E] transition-colors">
-                AI Custom Studio
+              <a href="#made-to-order" className="hover:text-[#C4364E] transition-colors">
+                Made to Order
               </a>
               <a href="#reviews" className="hover:text-[#C4364E] transition-colors">
                 Reviews

@@ -84,11 +84,7 @@ export function CheckoutModal({
             paypalEmail: paypalEmail || email,
           },
           items: items.map((i) => ({
-            isCustom: i.isCustom,
             productId: i.productId,
-            baseProductId: i.baseProductId,
-            tierId: i.tierId,
-            customizationPct: i.customizationPct,
             title: i.title,
             quantity: i.quantity,
             colorway: i.colorway,
@@ -233,7 +229,7 @@ export function CheckoutModal({
               Your shopping bag is currently empty
             </p>
             <p className="text-sm text-[#6B585F]">
-              Add a handmade piece or custom commission before checking out.
+              Add a handmade bouquet, plushie, keychain, or replica before checking out.
             </p>
             <button
               type="button"
@@ -297,7 +293,7 @@ export function CheckoutModal({
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+1 555 234 5678"
+                      placeholder="+91 98765 43210"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#EADCE0] bg-white text-sm focus:outline-none focus:border-[#A64D69]"
                     />
                   </div>
@@ -311,7 +307,7 @@ export function CheckoutModal({
                       required
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      placeholder="42 Blossom Lane, Apt 3B"
+                      placeholder="18 Rose Garden Lane, Indiranagar"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#EADCE0] bg-white text-sm focus:outline-none focus:border-[#A64D69]"
                     />
                   </div>
@@ -328,7 +324,7 @@ export function CheckoutModal({
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="Portland"
+                      placeholder="Bengaluru"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#EADCE0] bg-white text-sm focus:outline-none focus:border-[#A64D69]"
                     />
                   </div>
@@ -342,7 +338,7 @@ export function CheckoutModal({
                       required
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
-                      placeholder="97205"
+                      placeholder="560038"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#EADCE0] bg-white text-sm focus:outline-none focus:border-[#A64D69]"
                     />
                   </div>

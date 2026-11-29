@@ -2,10 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI, Type } from '@google/genai';
 import {
   CATALOG_PRODUCTS,
-  CUSTOMIZATION_TIERS,
   FREE_SHIPPING_THRESHOLD,
   INITIAL_REVIEWS,
   STANDARD_SHIPPING_FEE,
@@ -64,300 +62,9 @@ interface EnquiryRecord {
 
 const enquiriesStore: EnquiryRecord[] = [];
 
-const ALLOWED_MIME_TYPES = new Set([
-  'image/jpeg',
-  'image/jpg',
-  'image/png',
-  'image/webp',
-]);
-
-function buildCatalogReferenceText(): string {
-  return CATALOG_PRODUCTS.map(
-    (p) =>
-      `- ID: ${p.id} | Name: ${p.name} | Category: ${p.category} | Price: ₹${p.price} | Material: ${p.material} | Stitch: ${p.stitchStyle} | LeadTime: ${p.leadTimeDays} days`
-  ).join('\n');
-}
-
-interface CraftAnalysisResult {
-  detectedStyle: string;
-  detectedMaterial: string;
-  stitchComplexity: 'Simple' | 'Moderate' | 'Intricate';
-  recommendedTier: 'minor' | 'tailored' | 'bespoke';
-  estimatedPriceMin: number;
-  estimatedPriceMax: number;
-  estimatedDays: number;
-  colorPalette: string[];
-  artisanNotes: string;
-  similarProductIds: string[];
-  providerUsed: 'OpenRouter Free Vision' | 'Gemini Vision';
-}
-
-function normalizeAnalysisPayload(
-  raw: Partial<CraftAnalysisResult>,
-  providerUsed: 'OpenRouter Free Vision' | 'Gemini Vision'
-): CraftAnalysisResult {
-  const validIds = new Set(CATALOG_PRODUCTS.map((p) => p.id));
-  const similarIds = Array.isArray(raw.similarProductIds)
-    ? raw.similarProductIds.filter((id) => typeof id === 'string' && validIds.has(id)).slice(0, 3)
-    : [];
-
-  const minPrice = Math.max(300, Math.min(8000, Math.round(Number(raw.estimatedPriceMin) || 650)));
-  const maxPrice = Math.max(
-    minPrice + 100,
-    Math.min(10000, Math.round(Number(raw.estimatedPriceMax) || minPrice + 300))
-  );
-  const tier =
-    raw.recommendedTier === 'minor' ||
-    raw.recommendedTier === 'tailored' ||
-    raw.recommendedTier === 'bespoke'
-      ? raw.recommendedTier
-      : 'tailored';
-  const complexity =
-    raw.stitchComplexity === 'Simple' ||
-    raw.stitchComplexity === 'Moderate' ||
-    raw.stitchComplexity === 'Intricate'
-      ? raw.stitchComplexity
-      : 'Moderate';
-
-  return {
-    detectedStyle: String(raw.detectedStyle || 'Floral Granny-Square Crochet').slice(0, 100),
-    detectedMaterial: String(raw.detectedMaterial || 'Combed Organic Cotton DK').slice(0, 100),
-    stitchComplexity: complexity,
-    recommendedTier: tier,
-    estimatedPriceMin: minPrice,
-    estimatedPriceMax: maxPrice,
-    estimatedDays: Math.max(3, Math.min(30, Math.round(Number(raw.estimatedDays) || 10))),
-    colorPalette:
-      Array.isArray(raw.colorPalette) && raw.colorPalette.length > 0
-        ? raw.colorPalette.map((c) => String(c).slice(0, 32)).slice(0, 4)
-        : ['Blush Pink', 'Alabaster Cream', 'Muted Sage'],
-    artisanNotes: String(
-      raw.artisanNotes ||
-        'Crafted with breathable organic cotton or extra-fine merino; floral appliqués can be matched to your palette.'
-    ).slice(0, 420),
-    similarProductIds:
-      similarIds.length > 0 ? similarIds : [CATALOG_PRODUCTS[0].id, CATALOG_PRODUCTS[1].id],
-    providerUsed,
-  };
-}
-
-async function analyzeWithOpenRouter(
-  base64Data: string,
-  mimeType: string,
-  notes: string,
-  customizationPct: number
-): Promise<CraftAnalysisResult> {
-  const apiKey = process.env.OPENROUTER_API_KEY?.trim();
-  if (!apiKey) {
-    throw new Error('OPENROUTER_API_KEY_NOT_SET');
-  }
-
-  const prompt = `You are the master crochet artisan at "Pink Threads", a boutique handmade crochet studio.
-Examine the uploaded reference image carefully. Identify the crochet stitch/style, likely yarn fiber & weight, stitch complexity, palette, and estimate custom build pricing calibrated strictly against our catalog prices below:
-${buildCatalogReferenceText()}
-
-User notes: "${notes || 'None provided'}"
-Requested customization intensity: ${customizationPct}%
-
-Return ONLY valid JSON with these exact keys:
-{
-  "detectedStyle": string,
-  "detectedMaterial": string,
-  "stitchComplexity": "Simple" | "Moderate" | "Intricate",
-  "recommendedTier": "minor" | "tailored" | "bespoke",
-  "estimatedPriceMin": number,
-  "estimatedPriceMax": number,
-  "estimatedDays": number,
-  "colorPalette": string[],
-  "artisanNotes": string,
-  "similarProductIds": string[]
-}`;
-
-  const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-      'HTTP-Referer': process.env.APP_URL || 'https://pinkthreads.studio',
-      'X-Title': 'Pink Threads Crochet Studio',
-    },
-    body: JSON.stringify({
-      model: 'google/gemma-3-27b-it:free',
-      messages: [
-        {
-          role: 'user',
-          content: [
-            { type: 'text', text: prompt },
-            {
-              type: 'image_url',
-              image_url: { url: `data:${mimeType};base64,${base64Data}` },
-            },
-          ],
-        },
-      ],
-      response_format: { type: 'json_object' },
-    }),
-  });
-
-  if (!response.ok) {
-    const errText = await response.text().catch(() => response.statusText);
-    throw new Error(`OpenRouter upstream error (${response.status}): ${errText}`);
-  }
-
-  const data = (await response.json()) as {
-    choices?: Array<{ message?: { content?: string } }>;
-  };
-  const content = data.choices?.[0]?.message?.content;
-  if (!content) {
-    throw new Error('OpenRouter returned empty response');
-  }
-
-  const cleaned = content.replace(/```json|```/g, '').trim();
-  const parsed = JSON.parse(cleaned) as Partial<CraftAnalysisResult>;
-  return normalizeAnalysisPayload(parsed, 'OpenRouter Free Vision');
-}
-
-async function analyzeWithGemini(
-  base64Data: string,
-  mimeType: string,
-  notes: string,
-  customizationPct: number
-): Promise<CraftAnalysisResult> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    throw new Error(
-      'No vision API key is configured. Please set GEMINI_API_KEY or OPENROUTER_API_KEY in Settings > Secrets.'
-    );
-  }
-
-  const ai = new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-
-  const prompt = `You are the master crochet artisan at "Pink Threads", a whimsical pastel handmade crochet boutique.
-Analyze the uploaded inspiration picture to determine:
-1. Crochet stitch style or silhouette (e.g., Granny Square, Puff Stitch, Filet Lace, Ribbed Chenille, Amigurumi).
-2. Likely yarn material & weight (e.g., Organic Cotton DK, Extra-Fine Merino Wool, Velvet Chenille, Linen-Cotton Blend).
-3. Stitch complexity ("Simple", "Moderate", or "Intricate") and recommended customization tier ("minor", "tailored", or "bespoke").
-4. Cost estimation in INR (₹) calibrated strictly against Pink Threads' existing catalog prices:
-${buildCatalogReferenceText()}
-5. Estimated crafting lead time in days, 3-4 pastel color names inspired by the photo, practical artisan notes (suggestions for floral motifs, strap reinforcement, or yarn swap), and 1-3 matching product IDs from the catalog above.
-
-User customization intensity: ${customizationPct}%
-User notes: "${notes || 'No additional notes'}"`;
-
-  const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
-    contents: {
-      parts: [
-        {
-          inlineData: {
-            mimeType,
-            data: base64Data,
-          },
-        },
-        { text: prompt },
-      ],
-    },
-    config: {
-      responseMimeType: 'application/json',
-      responseSchema: {
-        type: Type.OBJECT,
-        properties: {
-          detectedStyle: { type: Type.STRING },
-          detectedMaterial: { type: Type.STRING },
-          stitchComplexity: { type: Type.STRING },
-          recommendedTier: { type: Type.STRING },
-          estimatedPriceMin: { type: Type.NUMBER },
-          estimatedPriceMax: { type: Type.NUMBER },
-          estimatedDays: { type: Type.INTEGER },
-          colorPalette: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-          },
-          artisanNotes: { type: Type.STRING },
-          similarProductIds: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-          },
-        },
-        required: [
-          'detectedStyle',
-          'detectedMaterial',
-          'stitchComplexity',
-          'recommendedTier',
-          'estimatedPriceMin',
-          'estimatedPriceMax',
-          'estimatedDays',
-          'colorPalette',
-          'artisanNotes',
-          'similarProductIds',
-        ],
-      },
-    },
-  });
-
-  const jsonText = (response.text ?? '{}').trim();
-  const parsed = JSON.parse(jsonText) as Partial<CraftAnalysisResult>;
-  return normalizeAnalysisPayload(parsed, 'Gemini Vision');
-}
-
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
-});
-
-// Analyze crochet picture via OpenRouter (when configured) or Gemini Vision
-app.post('/api/analyze-craft', async (req, res) => {
-  try {
-    const { imageBase64, mimeType, notes, customizationPct } = req.body ?? {};
-    if (typeof imageBase64 !== 'string' || imageBase64.length < 32) {
-      res.status(400).json({ error: 'Please upload a valid crochet reference image.' });
-      return;
-    }
-    if (imageBase64.length > 8_000_000) {
-      res.status(413).json({ error: 'Image is too large. Please keep uploads under 5 MB.' });
-      return;
-    }
-
-    const safeMime =
-      typeof mimeType === 'string' && ALLOWED_MIME_TYPES.has(mimeType.toLowerCase())
-        ? mimeType.toLowerCase()
-        : 'image/jpeg';
-
-    const cleanBase64 = imageBase64.includes(',')
-      ? imageBase64.split(',')[1] ?? ''
-      : imageBase64;
-    const safeNotes = typeof notes === 'string' ? notes.slice(0, 400) : '';
-    const safePct = Math.max(10, Math.min(100, Number(customizationPct) || 50));
-
-    let result: CraftAnalysisResult;
-    if (process.env.OPENROUTER_API_KEY?.trim()) {
-      try {
-        result = await analyzeWithOpenRouter(cleanBase64, safeMime, safeNotes, safePct);
-      } catch (openRouterError) {
-        if (process.env.GEMINI_API_KEY?.trim() && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY') {
-          result = await analyzeWithGemini(cleanBase64, safeMime, safeNotes, safePct);
-        } else {
-          throw openRouterError;
-        }
-      }
-    } else {
-      result = await analyzeWithGemini(cleanBase64, safeMime, safeNotes, safePct);
-    }
-
-    res.json(result);
-  } catch (err) {
-    console.error('Craft image analysis failed:', err);
-    const message =
-      err instanceof Error ? err.message : 'Unable to analyze reference photo right now.';
-    res.status(502).json({ error: message });
-  }
 });
 
 // Reviews API
@@ -466,46 +173,25 @@ app.post('/api/orders', (req, res) => {
 
   for (const rawItem of items) {
     const quantity = Math.max(1, Math.min(20, Math.round(Number(rawItem?.quantity) || 1)));
-    if (rawItem?.isCustom) {
-      const baseProduct =
-        CATALOG_PRODUCTS.find((p) => p.id === rawItem.baseProductId) ?? CATALOG_PRODUCTS[0];
-      const tier =
-        CUSTOMIZATION_TIERS.find((t) => t.id === rawItem.tierId) ?? CUSTOMIZATION_TIERS[1];
-      const pct = Math.max(10, Math.min(100, Number(rawItem.customizationPct) || 50));
-      const scaleFactor = 1 + (pct / 100) * (tier.multiplier - 1);
-      const unitPrice = Math.round(baseProduct.price * scaleFactor);
-      subtotal += unitPrice * quantity;
-      maxLeadDays = Math.max(maxLeadDays, tier.baseLeadDays);
-      verifiedItems.push({
-        title: `Custom: ${String(rawItem.title || baseProduct.name).slice(0, 80)}`,
-        quantity,
-        unitPrice,
-        variantLabel: `${tier.label} · ${pct}% custom`,
-        isCustom: true,
-      });
-    } else {
-      const product = CATALOG_PRODUCTS.find((p) => p.id === rawItem?.productId);
-      if (!product) {
-        res.status(400).json({ error: 'One or more items in your bag could not be verified.' });
-        return;
-      }
-      const sizeText = String(rawItem?.size || '');
-      const sizeUpcharge = sizeText.includes('+₹250')
-        ? 250
-        : sizeText.includes('+₹60')
-        ? 60
-        : 0;
-      const unitPrice = product.price + sizeUpcharge;
-      subtotal += unitPrice * quantity;
-      maxLeadDays = Math.max(maxLeadDays, product.leadTimeDays);
-      verifiedItems.push({
-        title: product.name,
-        quantity,
-        unitPrice,
-        variantLabel: `${String(rawItem?.colorway || product.colorways[0].name).slice(0, 40)} · ${sizeText.slice(0, 40) || product.sizes[0]}`,
-        isCustom: false,
-      });
+    const product = CATALOG_PRODUCTS.find((p) => p.id === rawItem?.productId);
+    if (!product) {
+      res.status(400).json({ error: 'One or more items in your bag could not be verified.' });
+      return;
     }
+    const sizeText = String(rawItem?.size || '');
+    const matchedSize = product.sizes.find((s) => s === sizeText) ?? product.sizes[0] ?? '';
+    const upchargeMatch = matchedSize.match(/\+₹(\d+)/);
+    const sizeUpcharge = upchargeMatch ? Number(upchargeMatch[1]) : 0;
+    const unitPrice = product.price + sizeUpcharge;
+    subtotal += unitPrice * quantity;
+    maxLeadDays = Math.max(maxLeadDays, product.leadTimeDays);
+    verifiedItems.push({
+      title: product.name,
+      quantity,
+      unitPrice,
+      variantLabel: `${String(rawItem?.colorway || product.colorways[0].name).slice(0, 40)} · ${matchedSize.slice(0, 40)}`,
+      isCustom: false,
+    });
   }
 
   const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;

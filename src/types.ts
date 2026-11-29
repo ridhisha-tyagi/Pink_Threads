@@ -2,9 +2,7 @@ import type { ProductCategory, YarnMaterial } from './data/catalog';
 
 export interface CartItem {
   cartKey: string;
-  isCustom: boolean;
-  productId?: string;
-  baseProductId?: string;
+  productId: string;
   title: string;
   category: ProductCategory;
   unitPrice: number;
@@ -12,27 +10,11 @@ export interface CartItem {
   variantLabel: string;
   colorway?: string;
   size?: string;
-  tierId?: 'minor' | 'tailored' | 'bespoke';
-  customizationPct?: number;
   customNotes?: string;
   referencePhotoName?: string;
   imageUrl?: string;
   videoUrl?: string;
   illustrationVariant?: 'scarf' | 'pouch' | 'runner';
-}
-
-export interface CraftAnalysisResult {
-  detectedStyle: string;
-  detectedMaterial: string;
-  stitchComplexity: 'Simple' | 'Moderate' | 'Intricate';
-  recommendedTier: 'minor' | 'tailored' | 'bespoke';
-  estimatedPriceMin: number;
-  estimatedPriceMax: number;
-  estimatedDays: number;
-  colorPalette: string[];
-  artisanNotes: string;
-  similarProductIds: string[];
-  providerUsed: 'OpenRouter Free Vision' | 'Gemini Vision';
 }
 
 export interface OrderConfirmation {
