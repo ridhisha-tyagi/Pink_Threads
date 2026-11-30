@@ -142,14 +142,21 @@ export function submitOrder(payload: Record<string, unknown> | null | undefined)
     }
     paymentDetailSummary = `Card ending in •••• ${digits.slice(-4)}`;
   } else if (paymentMethod === 'upi') {
-    const upiId = String(paymentDetails?.upiId || '').trim();
-    if (!upiId.includes('@')) {
+    const upiRef = String(paymentDetails?.upiId || '').trim();
+    const isUpiHandle = upiRef.includes('@') && upiRef.length >= 5;
+    const isUtrRef = /^[a-zA-Z0-9-]{8,30}$/.test(upiRef);
+    if (!isUpiHandle && !isUtrRef) {
       return {
         status: 400,
-        body: { error: 'Please enter a valid UPI ID (e.g. name@okaxis).' },
+        body: {
+          error:
+            'Please enter a valid UPI ID (e.g. name@okaxis) or your 12-digit GPay / UPI transaction ref (UTR).',
+        },
       };
     }
-    paymentDetailSummary = `UPI Instant (${upiId})`;
+    paymentDetailSummary = isUpiHandle
+      ? `UPI / GPay (${upiRef})`
+      : `GPay / UPI QR (Ref: ${upiRef})`;
   } else if (paymentMethod === 'paypal') {
     const walletEmail = String(paymentDetails?.paypalEmail || email).trim();
     if (!walletEmail.includes('@')) {

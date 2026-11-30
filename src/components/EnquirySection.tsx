@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Send, CheckCircle2 } from 'lucide-react';
+import { Send, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { BotanicalSprig } from './FloralAccents';
 
-export function EnquirySection() {
+export function EnquirySection({ onExploreMore }: { onExploreMore?: () => void }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [enquiryType, setEnquiryType] = useState('Extra Flowers & Custom Bouquet Colors');
@@ -73,9 +73,23 @@ export function EnquirySection() {
                 24 hours
               </p>
               <p>
+                <strong className="font-medium text-[#2E1F24]">Delivery:</strong> No delivery
+                charge on orders above ₹500
+              </p>
+              <p>
                 <strong className="font-medium text-[#2E1F24]">Florist Wrapping:</strong> Kraft &
                 newsprint gift wrap finished with satin ribbon bows
               </p>
+              {onExploreMore && (
+                <button
+                  type="button"
+                  onClick={onExploreMore}
+                  className="inline-flex items-center gap-1.5 pt-2 text-xs font-semibold text-[#C4364E] hover:underline underline-offset-4"
+                >
+                  Explore More!
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           </div>
 
@@ -90,13 +104,24 @@ export function EnquirySection() {
                   Enquiry Received
                 </h3>
                 <p className="text-sm text-[#4B2E36] max-w-md mx-auto">{confirmation}</p>
-                <button
-                  type="button"
-                  onClick={() => setConfirmation(null)}
-                  className="px-5 py-2 rounded-full border border-[#C4364E] text-[#C4364E] hover:bg-[#FAD6DE]/40 text-xs font-semibold transition-colors"
-                >
-                  Send Another Note
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmation(null)}
+                    className="px-5 py-2 rounded-full border border-[#C4364E] text-[#C4364E] hover:bg-[#FAD6DE]/40 text-xs font-semibold transition-colors"
+                  >
+                    Send Another Note
+                  </button>
+                  {onExploreMore && (
+                    <button
+                      type="button"
+                      onClick={onExploreMore}
+                      className="px-5 py-2 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white text-xs font-semibold transition-colors"
+                    >
+                      Explore More!
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">

@@ -1,4 +1,4 @@
-import { Heart, SlidersHorizontal, Star } from 'lucide-react';
+import { ArrowUpRight, Heart, SlidersHorizontal, Star } from 'lucide-react';
 import { CATALOG_PRODUCTS, type Product } from '../data/catalog';
 import { BotanicalSprig, ProductCardSlideshow } from './FloralAccents';
 
@@ -6,6 +6,7 @@ interface StudioSectionProps {
   favoriteIds: string[];
   onToggleFavorite: (productId: string) => void;
   onInspectProduct: (product: Product, startWithVideo?: boolean) => void;
+  onExploreMore?: () => void;
 }
 
 const STUDIO_CARD_PASTELS = [
@@ -30,6 +31,7 @@ export function StudioSection({
   favoriteIds,
   onToggleFavorite,
   onInspectProduct,
+  onExploreMore,
 }: StudioSectionProps) {
   const studioProducts = CATALOG_PRODUCTS.filter((p) => p.collection === 'studio');
 
@@ -52,9 +54,21 @@ export function StudioSection({
               sunflower bouquets.
             </p>
           </div>
-          <p className="text-xs text-[#6C555D] shrink-0">
-            Select any piece below to customize & add to bag
-          </p>
+          <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
+            <p className="text-xs text-[#6C555D]">
+              Select any piece below to customize & add to bag
+            </p>
+            {onExploreMore && (
+              <button
+                type="button"
+                onClick={onExploreMore}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#C4364E] hover:underline underline-offset-4 whitespace-nowrap"
+              >
+                Explore More! (As-Shown Collection)
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Studio Grid (7 customizable items) */}

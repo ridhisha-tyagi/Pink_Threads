@@ -215,6 +215,15 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const exploreMore = () => {
+    setIsCartOpen(false);
+    setIsCheckoutOpen(false);
+    setActiveProduct(null);
+    setOpenModalWithVideo(false);
+    setToastMessage(null);
+    scrollToSection('collection');
+  };
+
   return (
     <div className="min-h-screen bg-[#F9C6D0] py-4 sm:py-8 px-2.5 sm:px-6 text-[#2E1F24]">
       {/* Framed Warm Cream Boutique Sheet matching the reference aesthetic */}
@@ -294,13 +303,22 @@ export default function App() {
                   <strong>{lastOrder.status}</strong> · {lastOrder.paymentDetailSummary} · Total{' '}
                   <span className="tabular-nums">₹{lastOrder.total}</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setLastOrder(null)}
-                  className="underline underline-offset-4 font-medium"
-                >
-                  Dismiss
-                </button>
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={exploreMore}
+                    className="underline underline-offset-4 font-semibold text-[#C4364E]"
+                  >
+                    Explore More!
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLastOrder(null)}
+                    className="underline underline-offset-4 font-medium"
+                  >
+                    Dismiss
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -355,7 +373,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#E9BCC7] grid grid-cols-3 gap-4 max-w-xl">
+              <div className="mt-6 pt-4 border-t border-[#E9BCC7] grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div>
                   <p className="font-display text-xl sm:text-2xl font-semibold text-[#2E1F24] tabular-nums">
                     {asIsProducts.length}
@@ -367,6 +385,12 @@ export default function App() {
                     {CATALOG_PRODUCTS.length - asIsProducts.length}
                   </p>
                   <p className="text-xs text-[#6C555D]">Studio Customizable</p>
+                </div>
+                <div>
+                  <p className="font-display text-xl sm:text-2xl font-semibold text-[#2E1F24] tabular-nums">
+                    ₹500+
+                  </p>
+                  <p className="text-xs text-[#6C555D]">No Delivery Charge</p>
                 </div>
                 <div>
                   <p className="font-display text-xl sm:text-2xl font-semibold text-[#2E1F24] tabular-nums">
@@ -659,7 +683,7 @@ export default function App() {
 
           <FloralSectionDivider />
 
-          {/* Section 3: Studio — Customizable Collection (6 Pieces) */}
+          {/* Section 3: Studio — Customizable Collection (7 Pieces) */}
           <StudioSection
             favoriteIds={favoriteIds}
             onToggleFavorite={toggleFavorite}
@@ -667,6 +691,7 @@ export default function App() {
               setOpenModalWithVideo(startWithVideo);
               setActiveProduct(p);
             }}
+            onExploreMore={exploreMore}
           />
 
           {/* Section 4: Editorial Story Strip */}
@@ -724,18 +749,18 @@ export default function App() {
           />
 
           {/* Section 5: Studio Enquiry Form */}
-          <EnquirySection />
+          <EnquirySection onExploreMore={exploreMore} />
         </main>
 
         {/* Clean Boutique Footer inside the cream frame */}
         <footer className="bg-[#FDF8F2] border-t border-[#F0DFE3] px-5 sm:px-9 py-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6C555D]">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <BotanicalSprig className="w-4 h-4 text-[#C4364E]" />
               <span className="font-display text-base font-semibold text-[#2E1F24]">
                 Pink Threads
               </span>
-              <span>· Handmade Crochet Bouquets, Replicas, Plushies & Keychains</span>
+              <span>· Handmade Crochet · No delivery charge on orders above ₹500</span>
             </div>
             <div className="flex flex-wrap items-center gap-6">
               <a href="#collection" className="hover:text-[#C4364E] transition-colors">
@@ -770,6 +795,7 @@ export default function App() {
           setActiveProduct(null);
           setOpenModalWithVideo(false);
         }}
+        onExploreMore={exploreMore}
         onAddToCart={handleAddStandardProduct}
       />
 
@@ -783,12 +809,27 @@ export default function App() {
           setIsCartOpen(false);
           setIsCheckoutOpen(true);
         }}
+        onExploreMore={exploreMore}
+        onInspectProduct={(p) => {
+          setIsCartOpen(false);
+          setOpenModalWithVideo(false);
+          setActiveProduct(p);
+        }}
+        onQuickAddProduct={(p) => {
+          handleAddStandardProduct({
+            product: p,
+            colorway: p.colorways[0]?.name ?? 'Classic',
+            size: p.sizes[0] ?? 'Standard',
+            quantity: 1,
+          });
+        }}
       />
 
       <CheckoutModal
         isOpen={isCheckoutOpen}
         items={cart}
         onClose={() => setIsCheckoutOpen(false)}
+        onExploreMore={exploreMore}
         onOrderComplete={handleOrderComplete}
       />
 
@@ -808,6 +849,13 @@ export default function App() {
             className="text-[#FAD6DE] hover:text-white font-semibold underline underline-offset-4 whitespace-nowrap"
           >
             View Bag
+          </button>
+          <button
+            type="button"
+            onClick={exploreMore}
+            className="text-white/80 hover:text-white font-medium underline underline-offset-4 whitespace-nowrap"
+          >
+            Explore More!
           </button>
         </div>
       )}

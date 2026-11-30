@@ -50,7 +50,7 @@ export interface Review {
 }
 
 export const CURRENCY_SYMBOL = '₹';
-export const FREE_SHIPPING_THRESHOLD = 1499;
+export const FREE_SHIPPING_THRESHOLD = 500;
 export const STANDARD_SHIPPING_FEE = 79;
 
 export const CATALOG_PRODUCTS: Product[] = [

@@ -3,13 +3,14 @@ import {
   X,
   Star,
   Clock,
-  Sparkles,
+  Truck,
   Check,
   Play,
   Upload,
   Image as ImageIcon,
   ChevronLeft,
   ChevronRight,
+  ArrowLeft,
 } from 'lucide-react';
 import { FREE_SHIPPING_THRESHOLD, type Product } from '../data/catalog';
 import { buildProductMediaSlides, ProductVisual } from './FloralAccents';
@@ -18,6 +19,7 @@ interface ProductModalProps {
   product: Product | null;
   initialShowVideo?: boolean;
   onClose: () => void;
+  onExploreMore?: () => void;
   onAddToCart: (payload: {
     product: Product;
     colorway: string;
@@ -32,6 +34,7 @@ export function ProductModal({
   product,
   initialShowVideo = false,
   onClose,
+  onExploreMore,
   onAddToCart,
 }: ProductModalProps) {
   const [selectedColor, setSelectedColor] = useState('');
@@ -456,16 +459,27 @@ export function ProductModal({
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#6C555D]">
+            <div className="flex items-center justify-between gap-2 text-xs text-[#6C555D]">
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#C4364E]" />
                 Handcrafted in {product.leadTimeDays} days
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#6D8774]" />
-                Free shipping over ₹{FREE_SHIPPING_THRESHOLD}
+                <Truck className="w-3.5 h-3.5 text-[#6D8774]" />
+                No delivery charge above ₹{FREE_SHIPPING_THRESHOLD}
               </span>
             </div>
+
+            {onExploreMore && (
+              <button
+                type="button"
+                onClick={onExploreMore}
+                className="w-full py-2 px-4 rounded-full border border-[#F0DFE3] hover:border-[#C4364E] text-[#7D3545] hover:text-[#C4364E] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Explore More!
+              </button>
+            )}
           </div>
         </div>
       </div>

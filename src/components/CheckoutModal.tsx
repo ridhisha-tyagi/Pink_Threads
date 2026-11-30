@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
+import QRCode from 'qrcode';
 import {
   X,
   CreditCard,
@@ -8,6 +9,8 @@ import {
   ShieldCheck,
   CheckCircle2,
   Lock,
+  ArrowLeft,
+  ExternalLink,
 } from 'lucide-react';
 import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from '../data/catalog';
 import type { CartItem, OrderConfirmation } from '../types';
@@ -16,15 +19,22 @@ interface CheckoutModalProps {
   isOpen: boolean;
   items: CartItem[];
   onClose: () => void;
+  onExploreMore: () => void;
   onOrderComplete: (order: OrderConfirmation) => void;
 }
 
-type PaymentGateway = 'card' | 'upi' | 'paypal' | 'cod';
+type PaymentGateway = 'upi' | 'card' | 'paypal' | 'cod';
+
+const MERCHANT_UPI_ID =
+  import.meta.env.VITE_MERCHANT_UPI_ID?.trim() || 'pinkthreads@okicici';
+const MERCHANT_NAME =
+  import.meta.env.VITE_MERCHANT_NAME?.trim() || 'Pink Threads';
 
 export function CheckoutModal({
   isOpen,
   items,
   onClose,
+  onExploreMore,
   onOrderComplete,
 }: CheckoutModalProps) {
   const [fullName, setFullName] = useState('');
@@ -34,23 +44,51 @@ export function CheckoutModal({
   const [city, setCity] = useState('');
   const [postalCode, setPostalCode] = useState('');
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentGateway>('card');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentGateway>('upi');
   const [cardNumber, setCardNumber] = useState('');
   const [cardExpiry, setCardExpiry] = useState('');
   const [cardCvc, setCardCvc] = useState('');
   const [upiId, setUpiId] = useState('');
   const [paypalEmail, setPaypalEmail] = useState('');
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderConfirmation | null>(null);
 
-  if (!isOpen) return null;
-
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const shippingFee =
     subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
   const total = subtotal + shippingFee;
+  const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+
+  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(
+    MERCHANT_NAME
+  )}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Pink Threads Crochet Order')}`;
+
+  useEffect(() => {
+    if (!isOpen || total <= 0) return;
+    let active = true;
+    QRCode.toDataURL(upiIntentUrl, {
+      width: 220,
+      margin: 1,
+      color: {
+        dark: '#2E1F24',
+        light: '#FFFFFF',
+      },
+    })
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (active) setQrDataUrl('');
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen, total, upiIntentUrl]);
+
+  if (!isOpen) return null;
 
   const formatCard = (val: string) => {
     const digits = val.replace(/\D/g, '').slice(0, 16);
@@ -111,6 +149,11 @@ export function CheckoutModal({
     onClose();
   };
 
+  const handleExploreMoreClick = () => {
+    setConfirmedOrder(null);
+    onExploreMore();
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D2327]/45 backdrop-blur-[2px] p-4"
@@ -123,22 +166,32 @@ export function CheckoutModal({
         className="bg-[#FDFBFA] border border-[#EADCE0] rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Bar */}
-        <div className="px-6 sm:px-8 py-5 border-b border-[#EADCE0] flex items-center justify-between bg-white">
-          <div className="flex items-center gap-2.5">
-            <Lock className="w-4 h-4 text-[#A64D69]" />
-            <h2 className="font-display text-2xl font-semibold text-[#2D2327]">
+        {/* Top Bar with Explore More! return action */}
+        <div className="px-6 sm:px-8 py-4 border-b border-[#EADCE0] flex items-center justify-between gap-4 bg-white">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Lock className="w-4 h-4 text-[#A64D69] shrink-0" />
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#2D2327] truncate">
               Pink Threads Secure Checkout
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={confirmedOrder ? handleCloseAfterConfirm : onClose}
-            aria-label="Close checkout"
-            className="p-2 rounded-lg text-[#6B585F] hover:text-[#2D2327] hover:bg-[#F3E9EC]"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={handleExploreMoreClick}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#F0DFE3] hover:border-[#C4364E] text-xs font-semibold text-[#C4364E] transition-colors whitespace-nowrap"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Explore More!
+            </button>
+            <button
+              type="button"
+              onClick={confirmedOrder ? handleCloseAfterConfirm : onClose}
+              aria-label="Close checkout"
+              className="p-2 rounded-lg text-[#6B585F] hover:text-[#2D2327] hover:bg-[#F3E9EC]"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Confirmed Receipt Screen */}
@@ -173,7 +226,7 @@ export function CheckoutModal({
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[#6B585F]">Payment Gateway</span>
+                  <span className="block text-[#6B585F]">Payment Method</span>
                   <span className="font-medium text-[#2D2327] mt-0.5 block">
                     {confirmedOrder.paymentDetailSummary}
                   </span>
@@ -203,9 +256,11 @@ export function CheckoutModal({
                   <span className="tabular-nums">₹{confirmedOrder.subtotal}</span>
                 </div>
                 <div className="flex justify-between text-[#6B585F]">
-                  <span>Shipping</span>
+                  <span>Delivery Charge</span>
                   <span className="tabular-nums">
-                    {confirmedOrder.shippingFee === 0 ? 'Free' : `₹${confirmedOrder.shippingFee}`}
+                    {confirmedOrder.shippingFee === 0
+                      ? 'Free (Order above ₹500)'
+                      : `₹${confirmedOrder.shippingFee}`}
                   </span>
                 </div>
                 <div className="flex justify-between font-semibold text-[#2D2327] text-base pt-2 border-t border-[#EADCE0]">
@@ -215,13 +270,23 @@ export function CheckoutModal({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCloseAfterConfirm}
-              className="w-full py-3 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white text-sm font-medium transition-colors"
-            >
-              Return to Pink Threads Boutique
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                onClick={handleExploreMoreClick}
+                className="flex-1 py-3 px-5 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Explore More!
+              </button>
+              <button
+                type="button"
+                onClick={handleCloseAfterConfirm}
+                className="py-3 px-5 rounded-full border border-[#EADCE0] hover:border-[#C4364E] text-[#2D2327] text-sm font-medium transition-colors"
+              >
+                Close Receipt
+              </button>
+            </div>
           </div>
         ) : items.length === 0 ? (
           <div className="p-12 text-center space-y-4">
@@ -229,14 +294,16 @@ export function CheckoutModal({
               Your shopping bag is currently empty
             </p>
             <p className="text-sm text-[#6B585F]">
-              Add a handmade bouquet, plushie, keychain, or replica before checking out.
+              Add a handmade bouquet, plushie, keychain, or replica before checking out. Orders above ₹
+              {FREE_SHIPPING_THRESHOLD} have no delivery charge.
             </p>
             <button
               type="button"
-              onClick={onClose}
-              className="px-5 py-2.5 rounded-lg bg-[#A64D69] text-white text-sm font-medium"
+              onClick={handleExploreMoreClick}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white text-sm font-medium transition-colors"
             >
-              Browse Collection
+              <ArrowLeft className="w-4 h-4" />
+              Explore More!
             </button>
           </div>
         ) : (
@@ -345,16 +412,16 @@ export function CheckoutModal({
                 </div>
               </div>
 
-              {/* 2. Payment Gateway Selection */}
+              {/* 2. Payment Gateway Selection (GPay / UPI Scanner first!) */}
               <div className="space-y-4 pt-5 border-t border-[#EADCE0]">
                 <h3 className="font-display text-2xl font-semibold text-[#2D2327]">
-                  2. Select Payment Gateway
+                  2. Select Payment Method
                 </h3>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {[
+                    { id: 'upi' as const, label: 'GPay / UPI QR', icon: Smartphone },
                     { id: 'card' as const, label: 'Card', icon: CreditCard },
-                    { id: 'upi' as const, label: 'UPI / QR', icon: Smartphone },
                     { id: 'paypal' as const, label: 'PayPal', icon: Wallet },
                     { id: 'cod' as const, label: 'Cash on Delivery', icon: Truck },
                   ].map((gw) => {
@@ -378,12 +445,68 @@ export function CheckoutModal({
                   })}
                 </div>
 
-                {/* Gateway-Specific Fields */}
+                {/* Live Scannable Google Pay / UPI QR Scanner */}
+                {paymentMethod === 'upi' && (
+                  <div className="p-4 rounded-xl bg-white border border-[#EADCE0] flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+                    <div className="flex flex-col items-center gap-1.5 shrink-0">
+                      <div className="w-32 h-32 rounded-xl bg-white border border-[#EADCE0] p-2 flex items-center justify-center shadow-xs">
+                        {qrDataUrl ? (
+                          <img
+                            src={qrDataUrl}
+                            alt={`Google Pay & UPI QR code to pay ₹${total}`}
+                            className="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <span className="text-[11px] text-[#6B585F]">Generating QR...</span>
+                        )}
+                      </div>
+                      <span className="text-[11px] font-semibold text-[#2D2327] tabular-nums">
+                        Scan to pay ₹{total}
+                      </span>
+                    </div>
+
+                    <div className="flex-1 w-full space-y-2.5">
+                      <div>
+                        <p className="text-xs font-semibold text-[#2D2327]">
+                          Scan with Google Pay, PhonePe, or Paytm
+                        </p>
+                        <p className="text-[11px] text-[#6B585F] mt-0.5">
+                          UPI ID: <strong className="text-[#2D2327]">{MERCHANT_UPI_ID}</strong> · Amount
+                          pre-filled (<strong className="tabular-nums">₹{total}</strong>)
+                        </p>
+                      </div>
+
+                      <a
+                        href={upiIntentUrl}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F9F2F4] hover:bg-[#FAD6DE]/60 border border-[#E5BCC6] text-xs font-semibold text-[#C4364E] transition-colors"
+                      >
+                        Open Google Pay / UPI App
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+
+                      <div>
+                        <label htmlFor="upi-id" className="block text-xs font-medium text-[#2D2327] mb-1">
+                          Enter Your UPI ID or GPay Transaction Ref (UTR)
+                        </label>
+                        <input
+                          id="upi-id"
+                          type="text"
+                          required
+                          value={upiId}
+                          onChange={(e) => setUpiId(e.target.value)}
+                          placeholder="yourname@okaxis or 12-digit UTR after scanning"
+                          className="w-full px-3.5 py-2 rounded-lg border border-[#EADCE0] bg-[#FDFBFA] text-sm focus:outline-none focus:border-[#A64D69]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {paymentMethod === 'card' && (
                   <div className="p-4 rounded-xl bg-white border border-[#EADCE0] space-y-3">
                     <div>
                       <label htmlFor="card-num" className="block text-xs font-medium text-[#2D2327] mb-1">
-                        Card Number (Visa · Mastercard · Amex)
+                        Card Number (Visa · Mastercard · RuPay)
                       </label>
                       <input
                         id="card-num"
@@ -430,45 +553,6 @@ export function CheckoutModal({
                   </div>
                 )}
 
-                {paymentMethod === 'upi' && (
-                  <div className="p-4 rounded-xl bg-white border border-[#EADCE0] flex flex-col sm:flex-row gap-4 items-center">
-                    <div className="w-24 h-24 rounded-xl bg-[#F9F2F4] border border-[#EADCE0] p-2 shrink-0 flex items-center justify-center">
-                      {/* Crisp vector QR preview */}
-                      <svg viewBox="0 0 64 64" className="w-full h-full text-[#2D2327]" fill="currentColor">
-                        <rect x="6" y="6" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                        <rect x="12" y="12" width="6" height="6" />
-                        <rect x="40" y="6" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                        <rect x="46" y="12" width="6" height="6" />
-                        <rect x="6" y="40" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                        <rect x="12" y="46" width="6" height="6" />
-                        <rect x="30" y="10" width="4" height="10" />
-                        <rect x="28" y="28" width="10" height="8" rx="1" fill="#A64D69" />
-                        <rect x="42" y="32" width="14" height="4" />
-                        <rect x="32" y="44" width="12" height="4" />
-                        <rect x="48" y="42" width="8" height="14" />
-                      </svg>
-                    </div>
-                    <div className="flex-1 w-full space-y-2">
-                      <label htmlFor="upi-id" className="block text-xs font-medium text-[#2D2327]">
-                        Enter UPI ID / VPA (GPay · PhonePe · Paytm)
-                      </label>
-                      <input
-                        id="upi-id"
-                        type="text"
-                        required
-                        value={upiId}
-                        onChange={(e) => setUpiId(e.target.value)}
-                        placeholder="yourname@okaxis"
-                        className="w-full px-3.5 py-2 rounded-lg border border-[#EADCE0] bg-[#FDFBFA] text-sm focus:outline-none focus:border-[#A64D69]"
-                      />
-                      <p className="text-[11px] text-[#6B585F]">
-                        Instant verification request sent to your UPI app for{' '}
-                        <strong className="text-[#2D2327] tabular-nums">₹{total}</strong>.
-                      </p>
-                    </div>
-                  </div>
-                )}
-
                 {paymentMethod === 'paypal' && (
                   <div className="p-4 rounded-xl bg-white border border-[#EADCE0] space-y-2.5">
                     <label htmlFor="paypal-email" className="block text-xs font-medium text-[#2D2327]">
@@ -494,7 +578,7 @@ export function CheckoutModal({
                       Cash on Delivery — Total Payable at Doorstep: <span className="tabular-nums">₹{total}</span>
                     </p>
                     <p>
-                      Free delivery applies automatically on orders ₹{FREE_SHIPPING_THRESHOLD}+. Please keep your phone
+                      Orders above ₹{FREE_SHIPPING_THRESHOLD} have no delivery charge. Please keep your phone
                       number reachable for courier arrival confirmation.
                     </p>
                   </div>
@@ -505,9 +589,18 @@ export function CheckoutModal({
             {/* Right: Order Summary Sidebar */}
             <div className="lg:col-span-5">
               <div className="bg-white border border-[#EADCE0] rounded-2xl p-6 space-y-5 sticky top-4">
-                <h3 className="font-display text-2xl font-semibold text-[#2D2327]">
-                  Order Summary
-                </h3>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl font-semibold text-[#2D2327]">
+                    Order Summary
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={handleExploreMoreClick}
+                    className="text-xs font-semibold text-[#C4364E] hover:underline underline-offset-4 whitespace-nowrap"
+                  >
+                    + Explore More!
+                  </button>
+                </div>
 
                 <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
                   {items.map((item) => (
@@ -531,11 +624,18 @@ export function CheckoutModal({
                     <span className="tabular-nums">₹{subtotal}</span>
                   </div>
                   <div className="flex justify-between text-[#6B585F]">
-                    <span>Tracked Shipping</span>
+                    <span>Delivery Charge</span>
                     <span className="tabular-nums">
-                      {shippingFee === 0 ? `Free (₹${FREE_SHIPPING_THRESHOLD}+ threshold)` : `₹${shippingFee}`}
+                      {shippingFee === 0
+                        ? `Free (Above ₹${FREE_SHIPPING_THRESHOLD})`
+                        : `₹${shippingFee}`}
                     </span>
                   </div>
+                  <p className="text-[11px] text-[#6B585F]">
+                    {remainingForFreeShipping > 0
+                      ? `Add ₹${remainingForFreeShipping} more for free delivery — no delivery charge on orders above ₹${FREE_SHIPPING_THRESHOLD}.`
+                      : `No delivery charge applied (order above ₹${FREE_SHIPPING_THRESHOLD}).`}
+                  </p>
                   <div className="flex justify-between text-base font-semibold text-[#2D2327] pt-2 border-t border-[#EADCE0]">
                     <span>Total Due</span>
                     <span className="tabular-nums">₹{total}</span>
@@ -557,12 +657,23 @@ export function CheckoutModal({
                     ? 'Verifying & Confirming...'
                     : paymentMethod === 'cod'
                     ? `Confirm COD Order — ₹${total}`
+                    : paymentMethod === 'upi'
+                    ? `Confirm UPI / GPay Order — ₹${total}`
                     : `Pay Securely — ₹${total}`}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleExploreMoreClick}
+                  className="w-full py-2.5 px-4 rounded-full border border-[#EADCE0] hover:border-[#C4364E] text-[#7D3545] hover:text-[#C4364E] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Explore More!
                 </button>
 
                 <div className="flex items-center justify-center gap-2 text-xs text-[#6B585F]">
                   <ShieldCheck className="w-4 h-4 text-[#677A6A]" />
-                  <span>256-bit encrypted checkout · Server-verified pricing</span>
+                  <span>Server-verified pricing · No hidden charges</span>
                 </div>
               </div>
             </div>
