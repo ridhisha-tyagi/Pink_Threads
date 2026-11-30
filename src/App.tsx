@@ -27,7 +27,7 @@ import {
 } from './components/FloralAccents';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
-import { StudioHighlightsSection } from './components/StudioHighlightsSection';
+import { StudioSection } from './components/StudioSection';
 import { HeroScrollshow } from './components/HeroScrollshow';
 import { ReviewsSection } from './components/ReviewsSection';
 import { EnquirySection } from './components/EnquirySection';
@@ -55,8 +55,8 @@ export default function App() {
   });
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([
-    'pt-custom-replica-doll',
-    'pt-lilac-halter-top',
+    'pt-heart-bunny-plush',
+    'pt-couple-star-moon-keychain',
   ]);
 
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -94,9 +94,14 @@ export default function App() {
     );
   };
 
+  const asIsProducts = useMemo(
+    () => CATALOG_PRODUCTS.filter((p) => p.collection === 'as-is'),
+    []
+  );
+
   const filteredProducts = useMemo(() => {
     const query = filters.search.trim().toLowerCase();
-    const result = CATALOG_PRODUCTS.filter((p) => {
+    const result = asIsProducts.filter((p) => {
       if (favoritesOnly && !favoriteIds.includes(p.id)) return false;
       if (filters.category !== 'All' && p.category !== filters.category) return false;
       if (filters.material !== 'All' && p.material !== filters.material) return false;
@@ -119,7 +124,7 @@ export default function App() {
       return [...result].sort((a, b) => b.rating - a.rating);
     }
     return result;
-  }, [filters, favoritesOnly, favoriteIds]);
+  }, [asIsProducts, filters, favoritesOnly, favoriteIds]);
 
   const totalBagCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -240,10 +245,10 @@ export default function App() {
                 Collection
               </a>
               <a
-                href="#made-to-order"
+                href="#studio"
                 className="hover:text-[#C4364E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Made to Order
+                Studio
               </a>
               <a
                 href="#reviews"
@@ -300,68 +305,105 @@ export default function App() {
             </div>
           )}
 
-          {/* Section 1: Soft Pastel Blush Hero Banner with All-Product Two-Lane Scrollshow */}
+          {/* Section 1: Soft Pastel Blush Hero Banner with Compact Two-Lane Scrollshow Beside Title */}
           <section className="px-5 sm:px-9 pt-6 sm:pt-8 pb-6">
-            <div className="bg-[#FAD6DE] rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 relative overflow-hidden">
-              <div className="lg:col-span-6">
-                <div className="flex items-center gap-2.5">
-                  <p className="text-xs uppercase tracking-[0.14em] text-[#7D3545] font-medium">
-                    Handmade Crochet Studio
+            <div className="bg-[#FAD6DE] rounded-2xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+              <div className="grid grid-cols-1 sm:grid-cols-12 items-center gap-6 lg:gap-8">
+                <div className="sm:col-span-7">
+                  <div className="flex items-center gap-2.5">
+                    <p className="text-xs tracking-[0.1em] text-[#7D3545] font-medium">
+                      Pink Threads · Handmade Crochet Boutique
+                    </p>
+                    <FourPointBloom className="w-4 h-4 text-[#C4364E] shrink-0" />
+                  </div>
+
+                  <h1 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-semibold text-[#C4364E] leading-[1.06] tracking-tight mt-3 [text-wrap:balance]">
+                    Everlasting Blooms & Pocket Plushies
+                  </h1>
+                  <p className="text-sm sm:text-base text-[#4B2E36] leading-relaxed mt-3.5 max-w-lg">
+                    Shop ready-to-order bouquets, plushies, and keychains sold just as shown—or
+                    visit Studio for custom tops, photo replicas, and bespoke color palettes.
                   </p>
-                  <FourPointBloom className="w-4 h-4 text-[#C4364E] shrink-0" />
+
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('collection')}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Shop As-Shown Collection
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('studio')}
+                      className="text-sm font-medium text-[#7D3545] hover:text-[#C4364E] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Customize in Studio
+                    </button>
+                  </div>
                 </div>
 
-                <h1 className="font-display text-4xl sm:text-[50px] font-semibold text-[#C4364E] leading-[1.04] tracking-tight mt-3 [text-wrap:balance]">
-                  Everlasting Blooms & Pocket Plushies
-                </h1>
-                <p className="text-sm sm:text-base text-[#4B2E36] leading-relaxed mt-4 max-w-lg">
-                  Hand-crocheted flower bouquets, custom person & pet dog replicas made from your
-                  photos, cute character keychains, and summer halter tops—stitched slowly to keep.
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('collection')}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C4364E] hover:bg-[#A6293F] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Shop the Collection
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('made-to-order')}
-                    className="text-sm font-medium text-[#7D3545] hover:text-[#C4364E] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Photo Replicas & Custom Blooms
-                  </button>
+                {/* Compact all-products two-lane opposing vertical scrollshow beside the title */}
+                <div className="sm:col-span-5 flex justify-center sm:justify-end">
+                  <HeroScrollshow
+                    onInspectProduct={(p) => {
+                      setOpenModalWithVideo(false);
+                      setActiveProduct(p);
+                    }}
+                  />
                 </div>
               </div>
 
-              {/* All-products two-lane opposing vertical scrollshow (up & down) */}
-              <div className="lg:col-span-6">
-                <HeroScrollshow
-                  onInspectProduct={(p) => {
-                    setOpenModalWithVideo(false);
-                    setActiveProduct(p);
-                  }}
-                />
+              <div className="mt-6 pt-4 border-t border-[#E9BCC7] grid grid-cols-3 gap-4 max-w-xl">
+                <div>
+                  <p className="font-display text-xl sm:text-2xl font-semibold text-[#2E1F24] tabular-nums">
+                    {asIsProducts.length}
+                  </p>
+                  <p className="text-xs text-[#6C555D]">Sold As Shown</p>
+                </div>
+                <div>
+                  <p className="font-display text-xl sm:text-2xl font-semibold text-[#2E1F24] tabular-nums">
+                    {CATALOG_PRODUCTS.length - asIsProducts.length}
+                  </p>
+                  <p className="text-xs text-[#6C555D]">Studio Customizable</p>
+                </div>
+                <div>
+                  <p className="font-display text-xl sm:text-2xl font-semibold text-[#2E1F24] tabular-nums">
+                    100%
+                  </p>
+                  <p className="text-xs text-[#6C555D]">Handmade Crochet</p>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Section 2: Searchable Pastel Catalog */}
+          {/* Section 2: Signature Collection — Sold As They Are (16 Pieces) */}
           <section id="collection" className="px-5 sm:px-9 py-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-              <div className="flex items-center gap-2.5">
-                <FourPointBloom className="w-5 h-5 text-[#C4364E] shrink-0" />
-                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#C4364E]">
-                  Handmade Crochet Collection
-                </h2>
+              <div>
+                <p className="text-xs tracking-[0.1em] text-[#7D3545] font-medium mb-1">
+                  Ready to Order · Sold As Shown
+                </p>
+                <div className="flex items-center gap-2.5">
+                  <FourPointBloom className="w-5 h-5 text-[#C4364E] shrink-0" />
+                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#C4364E]">
+                    Signature Collection
+                  </h2>
+                </div>
               </div>
-              <p className="text-xs sm:text-sm text-[#6C555D] tabular-nums">
-                Showing {filteredProducts.length} of {CATALOG_PRODUCTS.length} handmade pieces
-              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <p className="text-xs sm:text-sm text-[#6C555D] tabular-nums">
+                  Showing {filteredProducts.length} of {asIsProducts.length} as-shown pieces
+                </p>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('studio')}
+                  className="text-xs font-semibold text-[#C4364E] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                >
+                  Looking to customize? Visit Studio →
+                </button>
+              </div>
             </div>
 
             {/* Soft Pastel Search & Filter Bar */}
@@ -380,9 +422,9 @@ export default function App() {
                   />
                 </div>
 
-                {/* Category Segmented Tabs */}
+                {/* Category Segmented Tabs (only categories present in Sold As Shown) */}
                 <div className="lg:col-span-6 flex items-center gap-1 p-1 rounded-full bg-[#F6E2E7] overflow-x-auto">
-                  {(['All', 'Dolls & Plushies', 'Apparel', 'Accessories', 'Home Decor'] as const).map((cat) => {
+                  {(['All', 'Dolls & Plushies', 'Accessories', 'Home Decor'] as const).map((cat) => {
                     const active = filters.category === cat;
                     return (
                       <button
@@ -615,8 +657,20 @@ export default function App() {
             )}
           </section>
 
-          {/* Reference-Inspired Editorial Story Strip ("Made for Everyday" style) */}
-          <section className="px-5 sm:px-9 pb-12">
+          <FloralSectionDivider />
+
+          {/* Section 3: Studio — Customizable Collection (6 Pieces) */}
+          <StudioSection
+            favoriteIds={favoriteIds}
+            onToggleFavorite={toggleFavorite}
+            onInspectProduct={(p, startWithVideo = false) => {
+              setOpenModalWithVideo(startWithVideo);
+              setActiveProduct(p);
+            }}
+          />
+
+          {/* Section 4: Editorial Story Strip */}
+          <section className="px-5 sm:px-9 pt-2 pb-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FBE9D7]/60 border border-[#F0DFE3] rounded-2xl p-6 sm:p-8">
               <div className="lg:col-span-5 aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAD6DE]">
                 <ProductVisual
@@ -663,17 +717,6 @@ export default function App() {
             </div>
           </section>
 
-          <FloralSectionDivider />
-
-          {/* Section 3: Signature Studio Specialties (Photo Replicas, Bouquets & Charms) */}
-          <StudioHighlightsSection
-            onInspectProduct={(p) => {
-              setOpenModalWithVideo(false);
-              setActiveProduct(p);
-            }}
-            onSelectCategory={(cat) => setFilters((f) => ({ ...f, category: cat }))}
-          />
-
           {/* Section 4: Verified Customer Reviews */}
           <ReviewsSection
             reviews={reviews}
@@ -698,8 +741,8 @@ export default function App() {
               <a href="#collection" className="hover:text-[#C4364E] transition-colors">
                 Collection
               </a>
-              <a href="#made-to-order" className="hover:text-[#C4364E] transition-colors">
-                Made to Order
+              <a href="#studio" className="hover:text-[#C4364E] transition-colors">
+                Studio
               </a>
               <a href="#reviews" className="hover:text-[#C4364E] transition-colors">
                 Reviews

@@ -10,6 +10,7 @@ export interface ProductColorway {
 export interface Product {
   id: string;
   name: string;
+  collection: 'as-is' | 'studio';
   category: ProductCategory;
   price: number;
   material: YarnMaterial;
@@ -56,6 +57,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-custom-replica-doll',
     name: '5-Inch Custom Person Replica',
+    collection: 'studio',
     category: 'Dolls & Plushies',
     price: 500,
     material: 'Organic Cotton',
@@ -83,6 +85,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-six-rose-bouquet',
     name: '6-Rose Crochet Bouquet',
+    collection: 'studio',
     category: 'Home Decor',
     price: 1000,
     material: 'Organic Cotton',
@@ -115,6 +118,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-heart-bunny-plush',
     name: 'White Heart Bunny Plush',
+    collection: 'as-is',
     category: 'Dolls & Plushies',
     price: 1000,
     material: 'Velvet Chenille',
@@ -143,6 +147,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-spiderman-stem',
     name: 'Spiderman Crochet Stem Bouquet',
+    collection: 'studio',
     category: 'Home Decor',
     price: 300,
     material: 'Organic Cotton',
@@ -177,6 +182,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-hanuman-ji-figure',
     name: '5-Inch Hanuman Ji Crochet Figure',
+    collection: 'as-is',
     category: 'Dolls & Plushies',
     price: 600,
     material: 'Organic Cotton',
@@ -205,6 +211,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-small-sunflower',
     name: 'Small Crochet Sunflower Stem',
+    collection: 'as-is',
     category: 'Home Decor',
     price: 150,
     material: 'Organic Cotton',
@@ -229,6 +236,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-tiny-chick-keychain',
     name: 'Tiny Hooded Chick Keychain',
+    collection: 'as-is',
     category: 'Accessories',
     price: 100,
     material: 'Organic Cotton',
@@ -253,6 +261,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-strawberries-cigs-keychain',
     name: 'Strawberries & Cigarettes Keychain',
+    collection: 'as-is',
     category: 'Accessories',
     price: 150,
     material: 'Organic Cotton',
@@ -277,6 +286,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-crochet-bow-keychain',
     name: 'Crochet Ribbon Bow Keychain',
+    collection: 'studio',
     category: 'Accessories',
     price: 250,
     material: 'Organic Cotton',
@@ -313,6 +323,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-mini-spiderman-plush',
     name: 'Mini Spiderman Crochet Plush',
+    collection: 'as-is',
     category: 'Dolls & Plushies',
     price: 800,
     material: 'Organic Cotton',
@@ -338,6 +349,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-mr-bean-teddy',
     name: 'Mr. Bean Teddy Crochet Plush',
+    collection: 'as-is',
     category: 'Dolls & Plushies',
     price: 600,
     material: 'Organic Cotton',
@@ -362,6 +374,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-vir18-keychain',
     name: 'VIR 18 Cricket Jersey Keychain',
+    collection: 'as-is',
     category: 'Accessories',
     price: 250,
     material: 'Organic Cotton',
@@ -391,6 +404,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-mushroom-bunny-keychain',
     name: 'Mushroom-Hat Bunny Keychain Toy',
+    collection: 'as-is',
     category: 'Accessories',
     price: 500,
     material: 'Organic Cotton',
@@ -415,31 +429,45 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-lilac-halter-top',
     name: 'Lilac Lace Crochet Halter Top',
+    collection: 'studio',
     category: 'Apparel',
     price: 1200,
     material: 'Organic Cotton',
     stitchStyle: 'Lace Mesh & Scalloped Hem',
-    dimensions: 'Adjustable halter & back tie',
+    dimensions: 'Adjustable halter & back tie · Custom sizing available',
     leadTimeDays: 6,
     rating: 5.0,
     reviewCount: 38,
-    tag: 'Handmade Top · ₹1,200',
+    tag: 'Custom Fit & Colors · ₹1,200',
     shortDescription:
-      'Pastel lilac crochet halter crop top with openwork lace midriff and scalloped hem.',
+      'Customizable crochet halter crop top with openwork lace midriff, scalloped hem, and adjustable ties.',
     fullDescription:
-      'Hand-crocheted in breathable soft-spun organic cotton yarn featuring a sculpted V-neck halter bodice, airy geometric lace midriff band, and delicate scalloped picot hem with adjustable neck and back ties.',
+      'Hand-crocheted in breathable soft-spun organic cotton yarn featuring a sculpted V-neck halter bodice, airy geometric lace midriff band, and delicate scalloped picot hem with adjustable neck and back ties. Order in soft lavender lilac or customize your yarn shade and fit.',
     careNotes: 'Hand wash cool with mild detergent; squeeze gently in a towel and dry flat.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.27_AM_51d775ef.jpeg',
     galleryImages: [
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.27_AM_51d775ef.jpeg',
       '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.12.13_AM_8612cdd7.jpeg',
     ],
-    colorways: [{ name: 'Soft Lavender Lilac', hex: '#C6B0D9' }],
-    sizes: ['XS / S (Adjustable Tie)', 'M (Adjustable Tie)', 'L / XL (Adjustable Tie)'],
+    supportsColorNote: true,
+    colorways: [
+      { name: 'Soft Lavender Lilac', hex: '#C6B0D9' },
+      { name: 'Pastel Blush Pink', hex: '#FAD6DE' },
+      { name: 'Ivory Cream', hex: '#EFE7DA' },
+      { name: 'Baby Sky Blue', hex: '#CDE4F5' },
+      { name: 'Custom Color Shade', hex: '#B495D3' },
+    ],
+    sizes: [
+      'XS / S (Adjustable Tie)',
+      'M (Adjustable Tie)',
+      'L / XL (Adjustable Tie)',
+      'Custom Measurements',
+    ],
   },
   {
     id: 'pt-pet-dog-replica',
     name: 'Custom Pet Dog Crochet Replica',
+    collection: 'studio',
     category: 'Dolls & Plushies',
     price: 250,
     material: 'Organic Cotton',
@@ -466,6 +494,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-no-face-plush',
     name: 'No-Face Crochet Pocket Plush',
+    collection: 'as-is',
     category: 'Dolls & Plushies',
     price: 150,
     material: 'Organic Cotton',
@@ -491,6 +520,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-couple-star-moon-keychain',
     name: 'Couple Star & Moon Keychain Set',
+    collection: 'as-is',
     category: 'Accessories',
     price: 300,
     material: 'Organic Cotton',
@@ -520,6 +550,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-sunflower-bouquet',
     name: 'Golden Sunflower Crochet Bouquet',
+    collection: 'studio',
     category: 'Home Decor',
     price: 400,
     material: 'Organic Cotton',
@@ -552,6 +583,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-lavender-orchids-bouquet',
     name: 'Lavender Crochet Orchids Stem',
+    collection: 'as-is',
     category: 'Home Decor',
     price: 600,
     material: 'Organic Cotton',
@@ -577,6 +609,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-spiderman-keychain',
     name: 'Spiderman Crochet Keychain',
+    collection: 'as-is',
     category: 'Accessories',
     price: 350,
     material: 'Organic Cotton',
@@ -601,6 +634,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-single-crochet-rose',
     name: 'Single Crochet Rose Stem',
+    collection: 'as-is',
     category: 'Home Decor',
     price: 150,
     material: 'Organic Cotton',
@@ -625,6 +659,7 @@ export const CATALOG_PRODUCTS: Product[] = [
   {
     id: 'pt-blush-tulip-daisy-bouquet',
     name: 'Blush Tulip & Daisy Mixed Bouquet',
+    collection: 'as-is',
     category: 'Home Decor',
     price: 1200,
     material: 'Organic Cotton',

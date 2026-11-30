@@ -385,6 +385,8 @@ export function ProductModal({
                     ? 'Customize Spiderman, Wrap & Ribbon Colors (Optional)'
                     : product.id === 'pt-crochet-bow-keychain'
                     ? 'Customize Bow Color (Optional)'
+                    : product.id === 'pt-lilac-halter-top'
+                    ? 'Customize Yarn Color & Fit Notes (Optional)'
                     : 'Request Extra Flowers (₹200/pc) (Optional)'}
                 </label>
                 <input
@@ -399,6 +401,8 @@ export function ProductModal({
                       ? 'e.g. classic red mask, pastel pink Spider-Gwen, or custom ribbon...'
                       : product.id === 'pt-crochet-bow-keychain'
                       ? 'e.g. pastel lilac bow, sage green, or blush pink...'
+                      : product.id === 'pt-lilac-halter-top'
+                      ? 'e.g. pastel pink yarn, cropped length, or custom measurements...'
                       : 'e.g. 8 sunflowers total (extra blooms at ₹200 each)...'
                   }
                   className="w-full px-3.5 py-2 rounded-xl border border-[#F0DFE3] bg-white text-xs text-[#2E1F24] placeholder:text-[#9E848C] focus:outline-none focus:border-[#C4364E]"
