@@ -12,9 +12,9 @@ export interface CartItem {
   size?: string;
   customNotes?: string;
   referencePhotoName?: string;
+  referencePhotoDataUrl?: string;
   imageUrl?: string;
   videoUrl?: string;
-  illustrationVariant?: 'scarf' | 'pouch' | 'runner';
 }
 
 export interface OrderConfirmation {
@@ -36,7 +36,9 @@ export interface OrderConfirmation {
     quantity: number;
     unitPrice: number;
     variantLabel: string;
-    isCustom: boolean;
+    customNotes?: string;
+    referencePhotoName?: string;
+    referencePhotoDataUrl?: string;
   }>;
   subtotal: number;
   shippingFee: number;

@@ -164,7 +164,6 @@ export function CartDrawer({
                     <ProductVisual
                       imageUrl={item.imageUrl}
                       videoUrl={item.videoUrl}
-                      illustrationVariant={item.illustrationVariant}
                       alt={item.title}
                       className="w-full h-full object-cover"
                     />
@@ -185,9 +184,18 @@ export function CartDrawer({
                     </div>
                     <p className="text-xs text-[#6C555D] mt-0.5">{item.variantLabel}</p>
                     {item.referencePhotoName && (
-                      <p className="text-xs text-[#C4364E] mt-1 truncate">
-                        Photo: {item.referencePhotoName}
-                      </p>
+                      <div className="flex items-center gap-2 mt-1.5">
+                        {item.referencePhotoDataUrl && (
+                          <img
+                            src={item.referencePhotoDataUrl}
+                            alt={`Reference for ${item.title}`}
+                            className="w-7 h-7 rounded-md object-cover border border-[#F0DFE3] shrink-0"
+                          />
+                        )}
+                        <p className="text-xs text-[#C4364E] truncate">
+                          Photo: {item.referencePhotoName}
+                        </p>
+                      </div>
                     )}
                     {item.customNotes && (
                       <p className="text-xs text-[#506C54] mt-1 line-clamp-2">

@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   getReviewsPayload,
+  handleApiRequest,
   submitEnquiry,
   submitOrder,
   submitReview,
@@ -19,30 +20,41 @@ app.use(express.json({ limit: '10mb' }));
 
 // Health check
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  res.json({ ok: true, storage: 'memory' });
 });
 
 // Reviews API
-app.get('/api/reviews', (_req, res) => {
-  const result = getReviewsPayload();
+app.get('/api/reviews', async (_req, res) => {
+  const result = await getReviewsPayload();
   res.status(result.status).json(result.body);
 });
 
-app.post('/api/reviews', (req, res) => {
-  const result = submitReview(req.body);
+app.post('/api/reviews', async (req, res) => {
+  const result = await submitReview(req.body);
   res.status(result.status).json(result.body);
 });
 
 // Secure Order Checkout API (recalculates prices server-side)
-app.post('/api/orders', (req, res) => {
-  const result = submitOrder(req.body);
+app.post('/api/orders', async (req, res) => {
+  const result = await submitOrder(req.body);
   res.status(result.status).json(result.body);
 });
 
 // Enquiry form API
-app.post('/api/enquiries', (req, res) => {
-  const result = submitEnquiry(req.body);
+app.post('/api/enquiries', async (req, res) => {
+  const result = await submitEnquiry(req.body);
   res.status(result.status).json(result.body);
+});
+
+// Owner summary API (requires ADMIN_TOKEN Bearer header)
+app.get('/api/admin/summary', async (req, res) => {
+  const webReq = new Request(`http://localhost/api/admin/summary`, {
+    method: 'GET',
+    headers: req.headers.authorization ? { authorization: req.headers.authorization } : undefined,
+  });
+  const response = await handleApiRequest(webReq);
+  const body = await response.json();
+  res.status(response.status).json(body);
 });
 
 async function startServer() {

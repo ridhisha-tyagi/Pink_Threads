@@ -27,7 +27,44 @@ interface ProductModalProps {
     quantity: number;
     customNotes?: string;
     referencePhotoName?: string;
+    referencePhotoDataUrl?: string;
   }) => void;
+}
+
+function compressReferenceImage(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxSide = 640;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Canvas unavailable'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        URL.revokeObjectURL(objectUrl);
+        resolve(dataUrl);
+      } catch (err) {
+        URL.revokeObjectURL(objectUrl);
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Unable to read image file'));
+    };
+    img.src = objectUrl;
+  });
 }
 
 export function ProductModal({
@@ -43,6 +80,7 @@ export function ProductModal({
   const [slideIdx, setSlideIdx] = useState(0);
   const [lookNotes, setLookNotes] = useState('');
   const [referencePhotoName, setReferencePhotoName] = useState('');
+  const [referencePhotoDataUrl, setReferencePhotoDataUrl] = useState('');
   const [photoError, setPhotoError] = useState('');
 
   useEffect(() => {
@@ -59,6 +97,7 @@ export function ProductModal({
       }
       setLookNotes('');
       setReferencePhotoName('');
+      setReferencePhotoDataUrl('');
       setPhotoError('');
     }
   }, [product, initialShowVideo]);
@@ -72,16 +111,22 @@ export function ProductModal({
   const sizeUpcharge = upchargeMatch ? Number(upchargeMatch[1]) : 0;
   const activePrice = product.price + sizeUpcharge;
 
-  const handlePhotoUpload = (e: ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setReferencePhotoName(file.name);
-      setPhotoError('');
+    if (!file) return;
+    setReferencePhotoName(file.name);
+    setPhotoError('');
+    try {
+      const compressed = await compressReferenceImage(file);
+      setReferencePhotoDataUrl(compressed);
+    } catch {
+      setReferencePhotoDataUrl('');
+      setPhotoError('Please choose a valid JPG, PNG, or WebP photo.');
     }
   };
 
   const handleConfirm = () => {
-    if (product.requiresPhotoUpload && !referencePhotoName) {
+    if (product.requiresPhotoUpload && (!referencePhotoName || !referencePhotoDataUrl)) {
       setPhotoError('Please upload a picture of your dog before adding this replica to your bag.');
       return;
     }
@@ -92,6 +137,7 @@ export function ProductModal({
       quantity,
       customNotes: lookNotes.trim() || undefined,
       referencePhotoName: referencePhotoName || undefined,
+      referencePhotoDataUrl: referencePhotoDataUrl || undefined,
     });
     onClose();
   };
@@ -124,7 +170,6 @@ export function ProductModal({
             ) : (
               <ProductVisual
                 imageUrl={activeSlide?.src}
-                illustrationVariant={product.illustrationVariant}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
@@ -354,6 +399,19 @@ export function ProductModal({
                     className="sr-only"
                   />
                 </label>
+
+                {referencePhotoDataUrl && (
+                  <div className="flex items-center gap-2.5 pt-1">
+                    <img
+                      src={referencePhotoDataUrl}
+                      alt="Uploaded reference preview"
+                      className="w-12 h-12 rounded-lg object-cover border border-[#F0DFE3]"
+                    />
+                    <span className="text-[11px] text-[#506C54]">
+                      Reference photo attached and will be sent with your order.
+                    </span>
+                  </div>
+                )}
 
                 {photoError && (
                   <p role="alert" className="text-xs font-medium text-[#C4364E]">

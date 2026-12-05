@@ -19,7 +19,6 @@ export interface Product {
   leadTimeDays: number;
   rating: number;
   reviewCount: number;
-  tag?: string;
   shortDescription: string;
   fullDescription: string;
   careNotes: string;
@@ -30,7 +29,6 @@ export interface Product {
   supportsPhotoCustomization?: boolean;
   requiresPhotoUpload?: boolean;
   supportsColorNote?: boolean;
-  illustrationVariant?: 'scarf' | 'pouch' | 'runner';
   colorways: ProductColorway[];
   sizes: string[];
 }
@@ -66,7 +64,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 5,
     rating: 5.0,
     reviewCount: 58,
-    tag: 'Custom Photo · Video',
     shortDescription:
       '5-inch handmade crochet replica tailored to your provided photo, hairstyle, skin tone, and outfit.',
     fullDescription:
@@ -94,7 +91,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 4,
     rating: 5.0,
     reviewCount: 47,
-    tag: 'Custom Colors · Video',
     shortDescription:
       'Everlasting bouquet of 6 hand-crocheted roses with customizable petal and ribbon shades.',
     fullDescription:
@@ -127,7 +123,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 4,
     rating: 5.0,
     reviewCount: 34,
-    tag: 'Plush Favorite · Video',
     shortDescription:
       'Cloud-soft white chenille rabbit toy with pink ear bows, heart nose, and a cuddly pink crochet heart.',
     fullDescription:
@@ -156,7 +151,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 3,
     rating: 5.0,
     reviewCount: 28,
-    tag: 'Custom Colors · Video',
     shortDescription:
       'Handmade Spiderman crochet single-stem bouquet (₹300 per piece) with customizable mask, wrap, and ribbon colors.',
     fullDescription:
@@ -191,7 +185,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 5,
     rating: 5.0,
     reviewCount: 41,
-    tag: '5-Inch · Video',
     shortDescription:
       '5-inch handmade Bal Hanuman Ji crochet figure with golden gada, saffron dhoti, tilak, and tiny gold earrings.',
     fullDescription:
@@ -220,7 +213,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 2,
     rating: 5.0,
     reviewCount: 36,
-    tag: 'Gift Favorite · Video',
     shortDescription:
       'Petite hand-crocheted golden sunflower stem in sheer white florist wrap with a pink satin ribbon bow.',
     fullDescription:
@@ -245,7 +237,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 2,
     rating: 5.0,
     reviewCount: 49,
-    tag: 'Bag Charm · ₹100',
     shortDescription:
       'Tiny golden-yellow crochet chick keychain wearing a cozy sage-green crocheted headscarf.',
     fullDescription:
@@ -270,7 +261,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 2,
     rating: 5.0,
     reviewCount: 44,
-    tag: 'Bag Charm · ₹150',
     shortDescription:
       'Handmade red crochet strawberry topped with a pastel pink blossom paired with a mini cigarette charm.',
     fullDescription:
@@ -295,7 +285,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 2,
     rating: 5.0,
     reviewCount: 39,
-    tag: 'Custom Colors · Video',
     shortDescription:
       'Handmade ribbed crochet bow keychain (₹250) customizable in cherry red, pastel blush, ivory, or any shade.',
     fullDescription:
@@ -332,7 +321,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 4,
     rating: 5.0,
     reviewCount: 31,
-    tag: 'Plush Toy · ₹800',
     shortDescription:
       'Palm-sized red-and-blue crochet Spiderman toy with stitched eyes and spider emblem on the chest.',
     fullDescription:
@@ -358,7 +346,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 3,
     rating: 5.0,
     reviewCount: 46,
-    tag: 'Pocket Bear · ₹600',
     shortDescription:
       'Nostalgic brown crochet teddy bear inspired by Mr. Bean’s Teddy with stitched eyes, snout detail, and tan paws.',
     fullDescription:
@@ -383,7 +370,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 3,
     rating: 5.0,
     reviewCount: 52,
-    tag: 'Cricket Fan · Video',
     shortDescription:
       'Handmade red-and-black VIR 18 crochet cricket jersey paired with a mini yellow bat and stitched ball charm.',
     fullDescription:
@@ -413,7 +399,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 4,
     rating: 5.0,
     reviewCount: 48,
-    tag: 'Keychain Toy · ₹500',
     shortDescription:
       'Handmade white crochet rabbit keychain toy with red mushroom cap, overalls, blush cheeks, and beaded charm.',
     fullDescription:
@@ -438,7 +423,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 6,
     rating: 5.0,
     reviewCount: 38,
-    tag: 'Custom Fit & Colors · ₹1,200',
     shortDescription:
       'Customizable crochet halter crop top with openwork lace midriff, scalloped hem, and adjustable ties.',
     fullDescription:
@@ -476,7 +460,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 4,
     rating: 5.0,
     reviewCount: 54,
-    tag: 'Photo Required · ₹250',
     shortDescription:
       'Handmade crochet replica of your pet dog (₹250) sculpted to match the dog photo you upload while ordering.',
     fullDescription:
@@ -503,7 +486,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 2,
     rating: 5.0,
     reviewCount: 43,
-    tag: 'Anime Plush · ₹150',
     shortDescription:
       'Cute palm-sized No-Face (Kaonashi) crochet figure with black cloak and embroidered purple-and-white mask.',
     fullDescription:
@@ -529,7 +511,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 3,
     rating: 5.0,
     reviewCount: 61,
-    tag: 'Couple Set · Video',
     shortDescription:
       'Matching pastel sky-blue crescent moon and golden star crochet keychain pair (₹300 for the set).',
     fullDescription:
@@ -559,7 +540,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 3,
     rating: 5.0,
     reviewCount: 45,
-    tag: '₹400 · ₹200/Flower',
     shortDescription:
       '2-sunflower wrapped crochet bouquet (₹400 base · ₹200 per flower); add extra blooms on request.',
     fullDescription:
@@ -592,7 +572,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 4,
     rating: 5.0,
     reviewCount: 49,
-    tag: 'Orchid Stem · ₹600',
     shortDescription:
       'Everlasting lavender crochet orchid stem with two sculpted blooms, twin buds, and emerald satin ribbon wrap.',
     fullDescription:
@@ -618,7 +597,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 3,
     rating: 5.0,
     reviewCount: 57,
-    tag: 'Bag Charm · Video',
     shortDescription:
       'Cute crimson-and-sky-blue crochet Spiderman keychain charm (₹350) with stitched eyes and spider emblem.',
     fullDescription:
@@ -643,7 +621,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 2,
     rating: 5.0,
     reviewCount: 62,
-    tag: 'Single Rose · ₹150',
     shortDescription:
       'Single wrapped crimson crochet rose stem (₹150) finished in vintage newsprint paper with a sky-blue satin bow.',
     fullDescription:
@@ -668,7 +645,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     leadTimeDays: 5,
     rating: 5.0,
     reviewCount: 53,
-    tag: 'Mixed Bouquet · ₹1,200',
     shortDescription:
       'Lush 8-stem crochet bouquet featuring a raspberry tulip, peach bellflowers, and puff daisies in kraft wrap.',
     fullDescription:

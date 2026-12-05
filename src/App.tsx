@@ -8,6 +8,8 @@ import {
   Plus,
   RotateCcw,
   Heart,
+  Menu,
+  X,
 } from 'lucide-react';
 import {
   CATALOG_PRODUCTS,
@@ -45,6 +47,20 @@ const CARD_PASTEL_BACKGROUNDS = [
   '#CDE4F5', // Baby Sky Blue
 ];
 
+const CART_STORAGE_KEY = 'pink_threads_cart_v1';
+const FAVORITES_STORAGE_KEY = 'pink_threads_favorites_v1';
+const DEFAULT_FAVORITE_IDS = ['pt-heart-bunny-plush', 'pt-couple-star-moon-keychain'];
+
+function readStoredJson<T>(key: string, fallback: T): T {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export default function App() {
   const [filters, setFilters] = useState<FilterState>({
     search: '',
@@ -54,19 +70,37 @@ export default function App() {
     sortBy: 'featured',
   });
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([
-    'pt-heart-bunny-plush',
-    'pt-couple-star-moon-keychain',
-  ]);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() =>
+    readStoredJson<string[]>(FAVORITES_STORAGE_KEY, DEFAULT_FAVORITE_IDS)
+  );
 
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(() =>
+    readStoredJson<CartItem[]>(CART_STORAGE_KEY, [])
+  );
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [openModalWithVideo, setOpenModalWithVideo] = useState(false);
   const [reviews, setReviews] = useState<Review[]>(INITIAL_REVIEWS);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [lastOrder, setLastOrder] = useState<OrderConfirmation | null>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Ignore quota errors in private browsing
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteIds));
+    } catch {
+      // Ignore quota errors in private browsing
+    }
+  }, [favoriteIds]);
 
   useEffect(() => {
     fetch('/api/reviews')
@@ -135,6 +169,7 @@ export default function App() {
     quantity,
     customNotes,
     referencePhotoName,
+    referencePhotoDataUrl,
   }: {
     product: Product;
     colorway: string;
@@ -142,11 +177,12 @@ export default function App() {
     quantity: number;
     customNotes?: string;
     referencePhotoName?: string;
+    referencePhotoDataUrl?: string;
   }) => {
     const upchargeMatch = size.match(/\+₹(\d+)/);
     const sizeUpcharge = upchargeMatch ? Number(upchargeMatch[1]) : 0;
     const unitPrice = product.price + sizeUpcharge;
-    const cartKey = customNotes || referencePhotoName
+    const cartKey = customNotes || referencePhotoName || referencePhotoDataUrl
       ? `${product.id}::${colorway}::${size}::${Date.now()}`
       : `${product.id}::${colorway}::${size}`;
 
@@ -171,9 +207,9 @@ export default function App() {
           size,
           customNotes,
           referencePhotoName,
+          referencePhotoDataUrl,
           imageUrl: product.imageUrl,
           videoUrl: product.videoUrl,
-          illustrationVariant: product.illustrationVariant,
         },
       ];
     });
@@ -280,8 +316,8 @@ export default function App() {
               </button>
             </nav>
 
-            {/* Zone 3: 1 Primary Action */}
-            <div className="flex items-center shrink-0">
+            {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
@@ -290,8 +326,63 @@ export default function App() {
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Bag ({totalBagCount})</span>
               </button>
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isMobileMenuOpen}
+                className="md:hidden p-2 rounded-full border border-[#F0DFE3] text-[#2E1F24] hover:border-[#C4364E] transition-colors"
+              >
+                {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
             </div>
           </div>
+
+          {isMobileMenuOpen && (
+            <nav
+              aria-label="Mobile Navigation"
+              className="md:hidden px-5 pb-4 pt-2 border-t border-[#F0DFE3] bg-[#FDF8F2] flex flex-wrap items-center gap-4 text-xs font-semibold text-[#6C555D]"
+            >
+              <a
+                href="#collection"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-[#C4364E]"
+              >
+                Collection
+              </a>
+              <a
+                href="#studio"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="hover:text-[#C4364E]"
+              >
+                Studio
+              </a>
+              <a
+                href="#reviews"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="hover:text-[#C4364E]"
+              >
+                Reviews
+              </a>
+              <a
+                href="#enquiry"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="hover:text-[#C4364E]"
+              >
+                Enquiry
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  setIsCheckoutOpen(true);
+                }}
+                className="hover:text-[#C4364E]"
+              >
+                Checkout
+              </button>
+            </nav>
+          )}
         </header>
 
         <main id="top" className="flex-1">

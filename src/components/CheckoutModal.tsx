@@ -127,6 +127,9 @@ export function CheckoutModal({
             quantity: i.quantity,
             colorway: i.colorway,
             size: i.size,
+            customNotes: i.customNotes,
+            referencePhotoName: i.referencePhotoName,
+            referencePhotoDataUrl: i.referencePhotoDataUrl,
           })),
         }),
       });
@@ -234,16 +237,35 @@ export function CheckoutModal({
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {confirmedOrder.items.map((item, idx) => (
-                  <div key={idx} className="flex justify-between text-sm">
-                    <div>
+                  <div key={idx} className="flex justify-between gap-3 text-sm">
+                    <div className="min-w-0">
                       <span className="font-medium text-[#2D2327]">
                         {item.quantity}× {item.title}
                       </span>
                       <span className="block text-xs text-[#6B585F]">{item.variantLabel}</span>
+                      {item.referencePhotoName && (
+                        <div className="flex items-center gap-2 mt-1">
+                          {item.referencePhotoDataUrl && (
+                            <img
+                              src={item.referencePhotoDataUrl}
+                              alt={`Reference for ${item.title}`}
+                              className="w-8 h-8 rounded object-cover border border-[#EADCE0]"
+                            />
+                          )}
+                          <span className="text-xs text-[#A64D69] truncate">
+                            Photo: {item.referencePhotoName}
+                          </span>
+                        </div>
+                      )}
+                      {item.customNotes && (
+                        <span className="block text-xs text-[#506C54] mt-0.5">
+                          Note: {item.customNotes}
+                        </span>
+                      )}
                     </div>
-                    <span className="font-medium tabular-nums">
+                    <span className="font-medium tabular-nums shrink-0">
                       ₹{item.unitPrice * item.quantity}
                     </span>
                   </div>
@@ -602,7 +624,7 @@ export function CheckoutModal({
                   </button>
                 </div>
 
-                <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
+                <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
                   {items.map((item) => (
                     <div key={item.cartKey} className="flex justify-between gap-3 text-sm">
                       <div className="min-w-0">
@@ -610,6 +632,25 @@ export function CheckoutModal({
                           {item.quantity}× {item.title}
                         </p>
                         <p className="text-xs text-[#6B585F] truncate">{item.variantLabel}</p>
+                        {item.referencePhotoName && (
+                          <div className="flex items-center gap-1.5 mt-1">
+                            {item.referencePhotoDataUrl && (
+                              <img
+                                src={item.referencePhotoDataUrl}
+                                alt={`Reference for ${item.title}`}
+                                className="w-6 h-6 rounded object-cover border border-[#EADCE0] shrink-0"
+                              />
+                            )}
+                            <span className="text-[11px] text-[#A64D69] truncate">
+                              {item.referencePhotoName}
+                            </span>
+                          </div>
+                        )}
+                        {item.customNotes && (
+                          <p className="text-[11px] text-[#506C54] mt-0.5 line-clamp-2">
+                            Note: {item.customNotes}
+                          </p>
+                        )}
                       </div>
                       <span className="font-medium text-[#2D2327] tabular-nums shrink-0">
                         ₹{item.unitPrice * item.quantity}
